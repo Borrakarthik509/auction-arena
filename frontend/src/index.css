@@ -181,3 +181,11 @@
     animation: none !important;
   }
 }
+main {
+  width: 100%;
+  min-width: 0;
+}
+main aside,
+main > div > div {
+  min-width: 0;
+}
