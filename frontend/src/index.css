@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #D5D9E0;
+  --color-surface: #ECEFF4;
+  --color-surface-subtle: #DDE1E8;
+  --color-obsidian: #18181B;
+  --color-border: #C4CAD4;
+  --color-border-strong: #AEB5C2;
+  --color-ink: #18181B;
+  --color-ink-secondary: #3F3F46;
+  --color-ink-muted: #52525B;
+  --color-accent: #9F1239;
+  --color-accent-soft: #F3E5E8;
+  --color-gold: #D97706;
+  --color-p1: #047857;
+  --color-p1-soft: #DCECE6;
+  --color-p2: #9F1239;
+  --color-p2-soft: #F3E5E8;
+  --color-danger: #DC2626;
+  --color-danger-soft: #F8E4E6;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* Smoked graphite charcoal stage with burgundy & bronze cinema glow */
+.cinema-stage-bg {
+  background-color: #18181B;
+  background-image:
+    radial-gradient(ellipse 85% 65% at 12% -15%, rgba(159, 18, 57, 0.42), transparent 68%),
+    radial-gradient(ellipse 65% 55% at 95% 115%, rgba(180, 83, 9, 0.28), transparent 68%),
+    linear-gradient(155deg, #18181B 0%, #24191E 52%, #18181B 100%);
+}
+
+/* Satin light silver elevated cards (zero stark white) */
+.card-elevated {
+  background: linear-gradient(180deg, #EEF1F5 0%, #E5E9F0 100%);
+  border: 1px solid rgba(24, 24, 27, 0.11);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 2px 6px rgba(24, 24, 27, 0.05),
+    0 12px 28px -18px rgba(24, 24, 27, 0.22);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes coinFlipHeads {
+  0% {
+    transform: rotateY(0deg) scale(0.92);
+  }
+  50% {
+    transform: rotateY(720deg) scale(1.08);
+  }
+  100% {
+    transform: rotateY(1440deg) scale(1);
+  }
+}
+
+@keyframes coinFlipTails {
+  0% {
+    transform: rotateY(0deg) scale(0.92);
+  }
+  50% {
+    transform: rotateY(810deg) scale(1.08);
+  }
+  100% {
+    transform: rotateY(1620deg) scale(1);
+  }
+}
+
+@keyframes pulseBid {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pulse-bid {
+  animation: pulseBid 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.coin-stage {
+  perspective: 900px;
+}
+
+.coin-body {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.coin-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.coin-face-back {
+  transform: rotateY(180deg);
+}
+
+.coin-spin-heads {
+  animation: coinFlipHeads 1.35s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.coin-spin-tails {
+  animation: coinFlipTails 1.35s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-pop-in,
+  .animate-pulse-bid,
+  .coin-spin-heads,
+  .coin-spin-tails {
+    animation: none !important;
+  }
+}

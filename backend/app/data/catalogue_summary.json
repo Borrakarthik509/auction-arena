@@ -1,0 +1,126 @@
+{
+  "version": "2.0.0",
+  "grade_points": {
+    "E": 10,
+    "D": 25,
+    "C": 40,
+    "B": 60,
+    "A": 80,
+    "S": 100
+  },
+  "expected_heroes": {
+    "prabhas": {
+      "name": "Prabhas",
+      "movie_count": 20,
+      "total_score": 1260
+    },
+    "allu-arjun": {
+      "name": "Allu Arjun",
+      "movie_count": 20,
+      "total_score": 1260
+    },
+    "jr-ntr": {
+      "name": "Jr NTR",
+      "movie_count": 20,
+      "total_score": 1325
+    },
+    "ram-charan": {
+      "name": "Ram Charan",
+      "movie_count": 15,
+      "total_score": 875
+    },
+    "mahesh-babu": {
+      "name": "Mahesh Babu",
+      "movie_count": 20,
+      "total_score": 1315
+    },
+    "pawan-kalyan": {
+      "name": "Pawan Kalyan",
+      "movie_count": 20,
+      "total_score": 1200
+    },
+    "chiranjeevi": {
+      "name": "Chiranjeevi",
+      "movie_count": 20,
+      "total_score": 1395
+    },
+    "nandamuri-balakrishna": {
+      "name": "Nandamuri Balakrishna",
+      "movie_count": 20,
+      "total_score": 1300
+    },
+    "nani": {
+      "name": "Nani",
+      "movie_count": 20,
+      "total_score": 1290
+    },
+    "vijay-deverakonda": {
+      "name": "Vijay Deverakonda",
+      "movie_count": 15,
+      "total_score": 805
+    },
+    "ravi-teja": {
+      "name": "Ravi Teja",
+      "movie_count": 20,
+      "total_score": 1315
+    },
+    "venkatesh": {
+      "name": "Venkatesh",
+      "movie_count": 20,
+      "total_score": 1415
+    },
+    "nagarjuna": {
+      "name": "Nagarjuna",
+      "movie_count": 20,
+      "total_score": 1415
+    },
+    "ram-pothineni": {
+      "name": "Ram Pothineni",
+      "movie_count": 20,
+      "total_score": 1035
+    },
+    "naga-chaitanya": {
+      "name": "Naga Chaitanya",
+      "movie_count": 20,
+      "total_score": 1055
+    },
+    "gopichand": {
+      "name": "Gopichand",
+      "movie_count": 20,
+      "total_score": 1100
+    }
+  },
+  "expected_total_entries": 310,
+  "expected_unique_canonical_movies": 303,
+  "expected_total_score": 19360,
+  "shared_canonical_movies": {
+    "varsham": [
+      "prabhas",
+      "gopichand"
+    ],
+    "rrr": [
+      "jr-ntr",
+      "ram-charan"
+    ],
+    "seethamma-vakitlo-sirimalle-chettu": [
+      "mahesh-babu",
+      "venkatesh"
+    ],
+    "yevade-subramanyam": [
+      "nani",
+      "vijay-deverakonda"
+    ],
+    "venky-mama": [
+      "venkatesh",
+      "naga-chaitanya"
+    ],
+    "manam": [
+      "nagarjuna",
+      "naga-chaitanya"
+    ],
+    "bangarraju": [
+      "nagarjuna",
+      "naga-chaitanya"
+    ]
+  }
+}

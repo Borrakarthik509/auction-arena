@@ -1,0 +1,48 @@
+# Render Blueprint for Telugu Movie Auction (Free Tier Compatible)
+# Push this repository to GitHub and create a Blueprint on Render.
+# After the first deploy, copy the frontend URL into CORS_ORIGINS on the backend
+# service, and copy the backend URL into VITE_API_BASE_URL on the frontend site.
+
+services:
+  - type: web
+    name: telugu-movie-auction-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: CORS_ORIGINS
+        value: https://telugu-movie-auction.onrender.com
+      - key: INITIAL_BUDGET
+        value: "25"
+      - key: MOVIES_PER_PLAYER
+        value: "5"
+      - key: TOTAL_MOVIES
+        value: "10"
+      - key: TURN_DURATION_SECONDS
+        value: "30.0"
+      - key: OPEN_BIDDING_TIMER_SECONDS
+        value: "20.0"
+      - key: FALLBACK_POLICY
+        value: fewer_movies_then_alternate
+      - key: DATA_BACKEND
+        value: json
+
+  - type: web
+    name: telugu-movie-auction
+    runtime: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://telugu-movie-auction-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

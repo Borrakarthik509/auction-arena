@@ -1,0 +1,2581 @@
+{
+  "version": "2.0.0",
+  "heroes": [
+    {
+      "id": "prabhas",
+      "name": "Prabhas",
+      "movies": [
+        {
+          "entry_id": "prabhas-01-baahubali-2-the-conclusion",
+          "canonical_id": "baahubali-2-the-conclusion",
+          "title": "Baahubali 2: The Conclusion",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-02-baahubali-the-beginning",
+          "canonical_id": "baahubali-the-beginning",
+          "title": "Baahubali: The Beginning",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-03-kalki-2898-ad",
+          "canonical_id": "kalki-2898-ad",
+          "title": "Kalki 2898 AD",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-04-salaar-part-1-ceasefire",
+          "canonical_id": "salaar-part-1-ceasefire",
+          "title": "Salaar: Part 1 - Ceasefire",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-05-mirchi",
+          "canonical_id": "mirchi",
+          "title": "Mirchi",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-06-chatrapathi",
+          "canonical_id": "chatrapathi",
+          "title": "Chatrapathi",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-07-varsham",
+          "canonical_id": "varsham",
+          "title": "Varsham",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-08-darling",
+          "canonical_id": "darling",
+          "title": "Darling",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-09-mr-perfect",
+          "canonical_id": "mr-perfect",
+          "title": "Mr. Perfect",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-10-billa",
+          "canonical_id": "billa",
+          "title": "Billa",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-11-saaho",
+          "canonical_id": "saaho",
+          "title": "Saaho",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-12-bujjigadu",
+          "canonical_id": "bujjigadu",
+          "title": "Bujjigadu",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-13-ek-niranjan",
+          "canonical_id": "ek-niranjan",
+          "title": "Ek Niranjan",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-14-pournami",
+          "canonical_id": "pournami",
+          "title": "Pournami",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-15-munna",
+          "canonical_id": "munna",
+          "title": "Munna",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-16-rebel",
+          "canonical_id": "rebel",
+          "title": "Rebel",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-17-yogi",
+          "canonical_id": "yogi",
+          "title": "Yogi",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-18-radhe-shyam",
+          "canonical_id": "radhe-shyam",
+          "title": "Radhe Shyam",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-19-adipurush",
+          "canonical_id": "adipurush",
+          "title": "Adipurush",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        },
+        {
+          "entry_id": "prabhas-20-eeswar",
+          "canonical_id": "eeswar",
+          "title": "Eeswar",
+          "release_year": null,
+          "hero_id": "prabhas",
+          "hero_name": "Prabhas"
+        }
+      ]
+    },
+    {
+      "id": "allu-arjun",
+      "name": "Allu Arjun",
+      "movies": [
+        {
+          "entry_id": "allu-arjun-01-pushpa-2-the-rule",
+          "canonical_id": "pushpa-2-the-rule",
+          "title": "Pushpa 2: The Rule",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-02-pushpa-the-rise",
+          "canonical_id": "pushpa-the-rise",
+          "title": "Pushpa: The Rise",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-03-ala-vaikunthapurramuloo",
+          "canonical_id": "ala-vaikunthapurramuloo",
+          "title": "Ala Vaikunthapurramuloo",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-04-arya",
+          "canonical_id": "arya",
+          "title": "Arya",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-05-arya-2",
+          "canonical_id": "arya-2",
+          "title": "Arya 2",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-06-race-gurram",
+          "canonical_id": "race-gurram",
+          "title": "Race Gurram",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-07-sarrainodu",
+          "canonical_id": "sarrainodu",
+          "title": "Sarrainodu",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-08-julayi",
+          "canonical_id": "julayi",
+          "title": "Julayi",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-09-vedam",
+          "canonical_id": "vedam",
+          "title": "Vedam",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-10-desamuduru",
+          "canonical_id": "desamuduru",
+          "title": "Desamuduru",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-11-bunny",
+          "canonical_id": "bunny",
+          "title": "Bunny",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-12-parugu",
+          "canonical_id": "parugu",
+          "title": "Parugu",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-13-s-o-satyamurthy",
+          "canonical_id": "s-o-satyamurthy",
+          "title": "S/O Satyamurthy",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-14-happy",
+          "canonical_id": "happy",
+          "title": "Happy",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-15-duvvada-jagannadham-dj",
+          "canonical_id": "duvvada-jagannadham-dj",
+          "title": "Duvvada Jagannadham (DJ)",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-16-iddarammayilatho",
+          "canonical_id": "iddarammayilatho",
+          "title": "Iddarammayilatho",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-17-gangotri",
+          "canonical_id": "gangotri",
+          "title": "Gangotri",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-18-naa-peru-surya-naa-illu-india",
+          "canonical_id": "naa-peru-surya-naa-illu-india",
+          "title": "Naa Peru Surya, Naa Illu India",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-19-badrinath",
+          "canonical_id": "badrinath",
+          "title": "Badrinath",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        },
+        {
+          "entry_id": "allu-arjun-20-varudu",
+          "canonical_id": "varudu",
+          "title": "Varudu",
+          "release_year": null,
+          "hero_id": "allu-arjun",
+          "hero_name": "Allu Arjun"
+        }
+      ]
+    },
+    {
+      "id": "jr-ntr",
+      "name": "Jr NTR",
+      "movies": [
+        {
+          "entry_id": "jr-ntr-01-rrr",
+          "canonical_id": "rrr",
+          "title": "RRR",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-02-simhadri",
+          "canonical_id": "simhadri",
+          "title": "Simhadri",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-03-aravinda-sametha-veera-raghava",
+          "canonical_id": "aravinda-sametha-veera-raghava",
+          "title": "Aravinda Sametha Veera Raghava",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-04-janatha-garage",
+          "canonical_id": "janatha-garage",
+          "title": "Janatha Garage",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-05-nannaku-prematho",
+          "canonical_id": "nannaku-prematho",
+          "title": "Nannaku Prematho",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-06-temper",
+          "canonical_id": "temper",
+          "title": "Temper",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-07-devara-part-1",
+          "canonical_id": "devara-part-1",
+          "title": "Devara: Part 1",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-08-aadi",
+          "canonical_id": "aadi",
+          "title": "Aadi",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-09-yamadonga",
+          "canonical_id": "yamadonga",
+          "title": "Yamadonga",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-10-brindavanam",
+          "canonical_id": "brindavanam",
+          "title": "Brindavanam",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-11-student-no-1",
+          "canonical_id": "student-no-1",
+          "title": "Student No. 1",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-12-adhurs",
+          "canonical_id": "adhurs",
+          "title": "Adhurs",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-13-jai-lava-kusa",
+          "canonical_id": "jai-lava-kusa",
+          "title": "Jai Lava Kusa",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-14-oosaravelli",
+          "canonical_id": "oosaravelli",
+          "title": "Oosaravelli",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-15-rakhi",
+          "canonical_id": "rakhi",
+          "title": "Rakhi",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-16-baadshah",
+          "canonical_id": "baadshah",
+          "title": "Baadshah",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-17-dammu",
+          "canonical_id": "dammu",
+          "title": "Dammu",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-18-ashok",
+          "canonical_id": "ashok",
+          "title": "Ashok",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-19-samba",
+          "canonical_id": "samba",
+          "title": "Samba",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        },
+        {
+          "entry_id": "jr-ntr-20-ramayya-vasthavayya",
+          "canonical_id": "ramayya-vasthavayya",
+          "title": "Ramayya Vasthavayya",
+          "release_year": null,
+          "hero_id": "jr-ntr",
+          "hero_name": "Jr NTR"
+        }
+      ]
+    },
+    {
+      "id": "ram-charan",
+      "name": "Ram Charan",
+      "movies": [
+        {
+          "entry_id": "ram-charan-01-rrr",
+          "canonical_id": "rrr",
+          "title": "RRR",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-02-magadheera",
+          "canonical_id": "magadheera",
+          "title": "Magadheera",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-03-rangasthalam",
+          "canonical_id": "rangasthalam",
+          "title": "Rangasthalam",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-04-dhruva",
+          "canonical_id": "dhruva",
+          "title": "Dhruva",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-05-chirutha",
+          "canonical_id": "chirutha",
+          "title": "Chirutha",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-06-racha",
+          "canonical_id": "racha",
+          "title": "Racha",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-07-naayak",
+          "canonical_id": "naayak",
+          "title": "Naayak",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-08-yevadu",
+          "canonical_id": "yevadu",
+          "title": "Yevadu",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-09-orange",
+          "canonical_id": "orange",
+          "title": "Orange",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-10-govindudu-andarivadele",
+          "canonical_id": "govindudu-andarivadele",
+          "title": "Govindudu Andarivadele",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-11-bruce-lee-the-fighter",
+          "canonical_id": "bruce-lee-the-fighter",
+          "title": "Bruce Lee - The Fighter",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-12-game-changer",
+          "canonical_id": "game-changer",
+          "title": "Game Changer",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-13-vinaya-vidheya-rama",
+          "canonical_id": "vinaya-vidheya-rama",
+          "title": "Vinaya Vidheya Rama",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-14-acharya",
+          "canonical_id": "acharya",
+          "title": "Acharya",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        },
+        {
+          "entry_id": "ram-charan-15-toofan-zanjeer",
+          "canonical_id": "toofan-zanjeer",
+          "title": "Toofan (Zanjeer)",
+          "release_year": null,
+          "hero_id": "ram-charan",
+          "hero_name": "Ram Charan"
+        }
+      ]
+    },
+    {
+      "id": "mahesh-babu",
+      "name": "Mahesh Babu",
+      "movies": [
+        {
+          "entry_id": "mahesh-babu-01-pokiri",
+          "canonical_id": "pokiri",
+          "title": "Pokiri",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-02-okkadu",
+          "canonical_id": "okkadu",
+          "title": "Okkadu",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-03-athadu",
+          "canonical_id": "athadu",
+          "title": "Athadu",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-04-dookudu",
+          "canonical_id": "dookudu",
+          "title": "Dookudu",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-05-srimanthudu",
+          "canonical_id": "srimanthudu",
+          "title": "Srimanthudu",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-06-bharat-ane-nenu",
+          "canonical_id": "bharat-ane-nenu",
+          "title": "Bharat Ane Nenu",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-07-businessman",
+          "canonical_id": "businessman",
+          "title": "Businessman",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-08-seethamma-vakitlo-sirimalle-chettu",
+          "canonical_id": "seethamma-vakitlo-sirimalle-chettu",
+          "title": "Seethamma Vakitlo Sirimalle Chettu",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-09-murari",
+          "canonical_id": "murari",
+          "title": "Murari",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-10-khaleja",
+          "canonical_id": "khaleja",
+          "title": "Khaleja",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-11-maharshi",
+          "canonical_id": "maharshi",
+          "title": "Maharshi",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-12-sarileru-neekevvaru",
+          "canonical_id": "sarileru-neekevvaru",
+          "title": "Sarileru Neekevvaru",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-13-guntur-kaaram",
+          "canonical_id": "guntur-kaaram",
+          "title": "Guntur Kaaram",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-14-1-nenokkadine",
+          "canonical_id": "1-nenokkadine",
+          "title": "1: Nenokkadine",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-15-sarkaru-vaari-paata",
+          "canonical_id": "sarkaru-vaari-paata",
+          "title": "Sarkaru Vaari Paata",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-16-athidhi",
+          "canonical_id": "athidhi",
+          "title": "Athidhi",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-17-takkari-donga",
+          "canonical_id": "takkari-donga",
+          "title": "Takkari Donga",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-18-arjun",
+          "canonical_id": "arjun",
+          "title": "Arjun",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-19-spyder",
+          "canonical_id": "spyder",
+          "title": "Spyder",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        },
+        {
+          "entry_id": "mahesh-babu-20-brahmotsavam",
+          "canonical_id": "brahmotsavam",
+          "title": "Brahmotsavam",
+          "release_year": null,
+          "hero_id": "mahesh-babu",
+          "hero_name": "Mahesh Babu"
+        }
+      ]
+    },
+    {
+      "id": "pawan-kalyan",
+      "name": "Pawan Kalyan",
+      "movies": [
+        {
+          "entry_id": "pawan-kalyan-01-gabbar-singh",
+          "canonical_id": "gabbar-singh",
+          "title": "Gabbar Singh",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-02-attarintiki-daredi",
+          "canonical_id": "attarintiki-daredi",
+          "title": "Attarintiki Daredi",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-03-kushi",
+          "canonical_id": "kushi-pawan-kalyan",
+          "title": "Kushi",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-04-tholi-prema",
+          "canonical_id": "tholi-prema",
+          "title": "Tholi Prema",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-05-jalsa",
+          "canonical_id": "jalsa",
+          "title": "Jalsa",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-06-thammudu",
+          "canonical_id": "thammudu",
+          "title": "Thammudu",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-07-badri",
+          "canonical_id": "badri",
+          "title": "Badri",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-08-suswagatham",
+          "canonical_id": "suswagatham",
+          "title": "Suswagatham",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-09-gopala-gopala",
+          "canonical_id": "gopala-gopala",
+          "title": "Gopala Gopala",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-10-vakeel-saab",
+          "canonical_id": "vakeel-saab",
+          "title": "Vakeel Saab",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-11-bheemla-nayak",
+          "canonical_id": "bheemla-nayak",
+          "title": "Bheemla Nayak",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-12-gokulamlo-seeta",
+          "canonical_id": "gokulamlo-seeta",
+          "title": "Gokulamlo Seeta",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-13-gudumba-shankar",
+          "canonical_id": "gudumba-shankar",
+          "title": "Gudumba Shankar",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-14-balu",
+          "canonical_id": "balu",
+          "title": "Balu",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-15-annavaram",
+          "canonical_id": "annavaram",
+          "title": "Annavaram",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-16-panjaa",
+          "canonical_id": "panjaa",
+          "title": "Panjaa",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-17-cameraman-gangatho-rambabu",
+          "canonical_id": "cameraman-gangatho-rambabu",
+          "title": "Cameraman Gangatho Rambabu",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-18-katamarayudu",
+          "canonical_id": "katamarayudu",
+          "title": "Katamarayudu",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-19-agnyaathavaasi",
+          "canonical_id": "agnyaathavaasi",
+          "title": "Agnyaathavaasi",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        },
+        {
+          "entry_id": "pawan-kalyan-20-komaram-puli",
+          "canonical_id": "komaram-puli",
+          "title": "Komaram Puli",
+          "release_year": null,
+          "hero_id": "pawan-kalyan",
+          "hero_name": "Pawan Kalyan"
+        }
+      ]
+    },
+    {
+      "id": "chiranjeevi",
+      "name": "Chiranjeevi",
+      "movies": [
+        {
+          "entry_id": "chiranjeevi-01-indra",
+          "canonical_id": "indra",
+          "title": "Indra",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-02-tagore",
+          "canonical_id": "tagore",
+          "title": "Tagore",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-03-gharana-mogudu",
+          "canonical_id": "gharana-mogudu",
+          "title": "Gharana Mogudu",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-04-jagadeka-veerudu-athiloka-sundari",
+          "canonical_id": "jagadeka-veerudu-athiloka-sundari",
+          "title": "Jagadeka Veerudu Athiloka Sundari",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-05-khaidi",
+          "canonical_id": "khaidi",
+          "title": "Khaidi",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-06-gang-leader",
+          "canonical_id": "gang-leader-chiranjeevi",
+          "title": "Gang Leader",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-07-shankar-dada-m-b-b-s",
+          "canonical_id": "shankar-dada-m-b-b-s",
+          "title": "Shankar Dada M.B.B.S.",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-08-swayam-krushi",
+          "canonical_id": "swayam-krushi",
+          "title": "Swayam Krushi",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-09-choodalani-vundi",
+          "canonical_id": "choodalani-vundi",
+          "title": "Choodalani Vundi",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-10-mutha-mestri",
+          "canonical_id": "mutha-mestri",
+          "title": "Mutha Mestri",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-11-hitler",
+          "canonical_id": "hitler",
+          "title": "Hitler",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-12-waltair-veerayya",
+          "canonical_id": "waltair-veerayya",
+          "title": "Waltair Veerayya",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-13-khaidi-no-150",
+          "canonical_id": "khaidi-no-150",
+          "title": "Khaidi No. 150",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-14-sye-raa-narasimha-reddy",
+          "canonical_id": "sye-raa-narasimha-reddy",
+          "title": "Sye Raa Narasimha Reddy",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-15-annayya",
+          "canonical_id": "annayya",
+          "title": "Annayya",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-16-rowdy-alludu",
+          "canonical_id": "rowdy-alludu",
+          "title": "Rowdy Alludu",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-17-stalin",
+          "canonical_id": "stalin",
+          "title": "Stalin",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-18-jai-chiranjeeva",
+          "canonical_id": "jai-chiranjeeva",
+          "title": "Jai Chiranjeeva",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-19-andarivadu",
+          "canonical_id": "andarivadu",
+          "title": "Andarivadu",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        },
+        {
+          "entry_id": "chiranjeevi-20-bhola-shankar",
+          "canonical_id": "bhola-shankar",
+          "title": "Bhola Shankar",
+          "release_year": null,
+          "hero_id": "chiranjeevi",
+          "hero_name": "Chiranjeevi"
+        }
+      ]
+    },
+    {
+      "id": "nandamuri-balakrishna",
+      "name": "Nandamuri Balakrishna",
+      "movies": [
+        {
+          "entry_id": "nandamuri-balakrishna-01-samarasimha-reddy",
+          "canonical_id": "samarasimha-reddy",
+          "title": "Samarasimha Reddy",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-02-narasimha-naidu",
+          "canonical_id": "narasimha-naidu",
+          "title": "Narasimha Naidu",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-03-simha",
+          "canonical_id": "simha",
+          "title": "Simha",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-04-legend",
+          "canonical_id": "legend",
+          "title": "Legend",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-05-akhanda",
+          "canonical_id": "akhanda",
+          "title": "Akhanda",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-06-aditya-369",
+          "canonical_id": "aditya-369",
+          "title": "Aditya 369",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-07-bhairava-dweepam",
+          "canonical_id": "bhairava-dweepam",
+          "title": "Bhairava Dweepam",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-08-rowdy-inspector",
+          "canonical_id": "rowdy-inspector",
+          "title": "Rowdy Inspector",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-09-lorry-driver",
+          "canonical_id": "lorry-driver",
+          "title": "Lorry Driver",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-10-veera-simha-reddy",
+          "canonical_id": "veera-simha-reddy",
+          "title": "Veera Simha Reddy",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-11-bhagavanth-kesari",
+          "canonical_id": "bhagavanth-kesari",
+          "title": "Bhagavanth Kesari",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-12-muddula-mavayya",
+          "canonical_id": "muddula-mavayya",
+          "title": "Muddula Mavayya",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-13-mangammagari-manavadu",
+          "canonical_id": "mangammagari-manavadu",
+          "title": "Mangammagari Manavadu",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-14-bobbili-simham",
+          "canonical_id": "bobbili-simham",
+          "title": "Bobbili Simham",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-15-chennakesava-reddy",
+          "canonical_id": "chennakesava-reddy",
+          "title": "Chennakesava Reddy",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-16-gautamiputra-satakarni",
+          "canonical_id": "gautamiputra-satakarni",
+          "title": "Gautamiputra Satakarni",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-17-lakshmi-narasimha",
+          "canonical_id": "lakshmi-narasimha",
+          "title": "Lakshmi Narasimha",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-18-paisa-vasool",
+          "canonical_id": "paisa-vasool",
+          "title": "Paisa Vasool",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-19-ruler",
+          "canonical_id": "ruler",
+          "title": "Ruler",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        },
+        {
+          "entry_id": "nandamuri-balakrishna-20-okka-magaadu",
+          "canonical_id": "okka-magaadu",
+          "title": "Okka Magaadu",
+          "release_year": null,
+          "hero_id": "nandamuri-balakrishna",
+          "hero_name": "Nandamuri Balakrishna"
+        }
+      ]
+    },
+    {
+      "id": "nani",
+      "name": "Nani",
+      "movies": [
+        {
+          "entry_id": "nani-01-jersey",
+          "canonical_id": "jersey",
+          "title": "Jersey",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-02-eega",
+          "canonical_id": "eega",
+          "title": "Eega",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-03-dasara",
+          "canonical_id": "dasara",
+          "title": "Dasara",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-04-hi-nanna",
+          "canonical_id": "hi-nanna",
+          "title": "Hi Nanna",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-05-bhale-bhale-magadivoy",
+          "canonical_id": "bhale-bhale-magadivoy",
+          "title": "Bhale Bhale Magadivoy",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-06-ninnu-kori",
+          "canonical_id": "ninnu-kori",
+          "title": "Ninnu Kori",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-07-ashta-chamma",
+          "canonical_id": "ashta-chamma",
+          "title": "Ashta Chamma",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-08-ala-modalaindi",
+          "canonical_id": "ala-modalaindi",
+          "title": "Ala Modalaindi",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-09-yevade-subramanyam",
+          "canonical_id": "yevade-subramanyam",
+          "title": "Yevade Subramanyam",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-10-gentleman",
+          "canonical_id": "gentleman",
+          "title": "Gentleman",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-11-nenu-local",
+          "canonical_id": "nenu-local",
+          "title": "Nenu Local",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-12-mca-middle-class-abbayi",
+          "canonical_id": "mca-middle-class-abbayi",
+          "title": "MCA (Middle Class Abbayi)",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-13-ante-sundaraniki",
+          "canonical_id": "ante-sundaraniki",
+          "title": "Ante Sundaraniki",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-14-shyam-singha-roy",
+          "canonical_id": "shyam-singha-roy",
+          "title": "Shyam Singha Roy",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-15-saripodhaa-sanivaaram",
+          "canonical_id": "saripodhaa-sanivaaram",
+          "title": "Saripodhaa Sanivaaram",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-16-pilla-zamindar",
+          "canonical_id": "pilla-zamindar",
+          "title": "Pilla Zamindar",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-17-gang-leader",
+          "canonical_id": "gang-leader-nani",
+          "title": "Gang Leader",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-18-krishnarjuna-yudham",
+          "canonical_id": "krishnarjuna-yudham",
+          "title": "Krishnarjuna Yudham",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-19-v",
+          "canonical_id": "v",
+          "title": "V",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        },
+        {
+          "entry_id": "nani-20-tuck-jagadish",
+          "canonical_id": "tuck-jagadish",
+          "title": "Tuck Jagadish",
+          "release_year": null,
+          "hero_id": "nani",
+          "hero_name": "Nani"
+        }
+      ]
+    },
+    {
+      "id": "vijay-deverakonda",
+      "name": "Vijay Deverakonda",
+      "movies": [
+        {
+          "entry_id": "vijay-deverakonda-01-arjun-reddy",
+          "canonical_id": "arjun-reddy",
+          "title": "Arjun Reddy",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-02-geetha-govindam",
+          "canonical_id": "geetha-govindam",
+          "title": "Geetha Govindam",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-03-pelli-choopulu",
+          "canonical_id": "pelli-choopulu",
+          "title": "Pelli Choopulu",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-04-mahanati",
+          "canonical_id": "mahanati",
+          "title": "Mahanati",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-05-taxiwaala",
+          "canonical_id": "taxiwaala",
+          "title": "Taxiwaala",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-06-kushi",
+          "canonical_id": "kushi-vijay-deverakonda",
+          "title": "Kushi",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-07-yevade-subramanyam",
+          "canonical_id": "yevade-subramanyam",
+          "title": "Yevade Subramanyam",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-08-dear-comrade",
+          "canonical_id": "dear-comrade",
+          "title": "Dear Comrade",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-09-nota",
+          "canonical_id": "nota",
+          "title": "NOTA",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-10-the-family-star",
+          "canonical_id": "the-family-star",
+          "title": "The Family Star",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-11-world-famous-lover",
+          "canonical_id": "world-famous-lover",
+          "title": "World Famous Lover",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-12-liger",
+          "canonical_id": "liger",
+          "title": "Liger",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-13-dwaraka",
+          "canonical_id": "dwaraka",
+          "title": "Dwaraka",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-14-life-is-beautiful",
+          "canonical_id": "life-is-beautiful",
+          "title": "Life Is Beautiful",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        },
+        {
+          "entry_id": "vijay-deverakonda-15-nuvvila",
+          "canonical_id": "nuvvila",
+          "title": "Nuvvila",
+          "release_year": null,
+          "hero_id": "vijay-deverakonda",
+          "hero_name": "Vijay Deverakonda"
+        }
+      ]
+    },
+    {
+      "id": "ravi-teja",
+      "name": "Ravi Teja",
+      "movies": [
+        {
+          "entry_id": "ravi-teja-01-kick",
+          "canonical_id": "kick",
+          "title": "Kick",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-02-vikramarkudu",
+          "canonical_id": "vikramarkudu",
+          "title": "Vikramarkudu",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-03-idiot",
+          "canonical_id": "idiot",
+          "title": "Idiot",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-04-amma-nanna-o-tamila-ammayi",
+          "canonical_id": "amma-nanna-o-tamila-ammayi",
+          "title": "Amma Nanna O Tamila Ammayi",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-05-venky",
+          "canonical_id": "venky",
+          "title": "Venky",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-06-dubai-seenu",
+          "canonical_id": "dubai-seenu",
+          "title": "Dubai Seenu",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-07-bhadra",
+          "canonical_id": "bhadra",
+          "title": "Bhadra",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-08-mirapakay",
+          "canonical_id": "mirapakay",
+          "title": "Mirapakay",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-09-dhamaka",
+          "canonical_id": "dhamaka",
+          "title": "Dhamaka",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-10-krack",
+          "canonical_id": "krack",
+          "title": "Krack",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-11-balupu",
+          "canonical_id": "balupu",
+          "title": "Balupu",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-12-power",
+          "canonical_id": "power",
+          "title": "Power",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-13-raja-the-great",
+          "canonical_id": "raja-the-great",
+          "title": "Raja the Great",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-14-don-seenu",
+          "canonical_id": "don-seenu",
+          "title": "Don Seenu",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-15-naa-autograph",
+          "canonical_id": "naa-autograph",
+          "title": "Naa Autograph",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-16-avunu-valliddaru-ista-paddaru",
+          "canonical_id": "avunu-valliddaru-ista-paddaru",
+          "title": "Avunu Valliddaru Ista Paddaru!",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-17-sindhooram",
+          "canonical_id": "sindhooram",
+          "title": "Sindhooram",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-18-nippu",
+          "canonical_id": "nippu",
+          "title": "Nippu",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-19-khiladi",
+          "canonical_id": "khiladi",
+          "title": "Khiladi",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        },
+        {
+          "entry_id": "ravi-teja-20-tiger-nageswara-rao",
+          "canonical_id": "tiger-nageswara-rao",
+          "title": "Tiger Nageswara Rao",
+          "release_year": null,
+          "hero_id": "ravi-teja",
+          "hero_name": "Ravi Teja"
+        }
+      ]
+    },
+    {
+      "id": "venkatesh",
+      "name": "Venkatesh",
+      "movies": [
+        {
+          "entry_id": "venkatesh-01-nuvvu-naaku-nachav",
+          "canonical_id": "nuvvu-naaku-nachav",
+          "title": "Nuvvu Naaku Nachav",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-02-malliswari",
+          "canonical_id": "malliswari",
+          "title": "Malliswari",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-03-bobbili-raja",
+          "canonical_id": "bobbili-raja",
+          "title": "Bobbili Raja",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-04-aadavari-matalaku-arthale-verule",
+          "canonical_id": "aadavari-matalaku-arthale-verule",
+          "title": "Aadavari Matalaku Arthale Verule",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-05-drushyam",
+          "canonical_id": "drushyam",
+          "title": "Drushyam",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-06-f2-fun-and-frustration",
+          "canonical_id": "f2-fun-and-frustration",
+          "title": "F2: Fun and Frustration",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-07-seethamma-vakitlo-sirimalle-chettu",
+          "canonical_id": "seethamma-vakitlo-sirimalle-chettu",
+          "title": "Seethamma Vakitlo Sirimalle Chettu",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-08-kalisundam-raa",
+          "canonical_id": "kalisundam-raa",
+          "title": "Kalisundam Raa",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-09-raja",
+          "canonical_id": "raja",
+          "title": "Raja",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-10-chanti",
+          "canonical_id": "chanti",
+          "title": "Chanti",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-11-swarna-kamalam",
+          "canonical_id": "swarna-kamalam",
+          "title": "Swarna Kamalam",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-12-coolie-no-1",
+          "canonical_id": "coolie-no-1",
+          "title": "Coolie No. 1",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-13-premante-idera",
+          "canonical_id": "premante-idera",
+          "title": "Premante Idera",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-14-tulasi",
+          "canonical_id": "tulasi",
+          "title": "Tulasi",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-15-lakshmi",
+          "canonical_id": "lakshmi",
+          "title": "Lakshmi",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-16-venky-mama",
+          "canonical_id": "venky-mama",
+          "title": "Venky Mama",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-17-narappa",
+          "canonical_id": "narappa",
+          "title": "Narappa",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-18-drushyam-2",
+          "canonical_id": "drushyam-2",
+          "title": "Drushyam 2",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-19-shadow",
+          "canonical_id": "shadow",
+          "title": "Shadow",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        },
+        {
+          "entry_id": "venkatesh-20-saindhav",
+          "canonical_id": "saindhav",
+          "title": "Saindhav",
+          "release_year": null,
+          "hero_id": "venkatesh",
+          "hero_name": "Venkatesh"
+        }
+      ]
+    },
+    {
+      "id": "nagarjuna",
+      "name": "Nagarjuna",
+      "movies": [
+        {
+          "entry_id": "nagarjuna-01-shiva",
+          "canonical_id": "shiva",
+          "title": "Shiva",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-02-geethanjali",
+          "canonical_id": "geethanjali",
+          "title": "Geethanjali",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-03-annamayya",
+          "canonical_id": "annamayya",
+          "title": "Annamayya",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-04-manam",
+          "canonical_id": "manam",
+          "title": "Manam",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-05-ninne-pelladata",
+          "canonical_id": "ninne-pelladata",
+          "title": "Ninne Pelladata",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-06-hello-brother",
+          "canonical_id": "hello-brother",
+          "title": "Hello Brother",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-07-criminal",
+          "canonical_id": "criminal",
+          "title": "Criminal",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-08-manmadhudu",
+          "canonical_id": "manmadhudu",
+          "title": "Manmadhudu",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-09-santosham",
+          "canonical_id": "santosham",
+          "title": "Santosham",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-10-mass",
+          "canonical_id": "mass",
+          "title": "Mass",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-11-sri-ramadasu",
+          "canonical_id": "sri-ramadasu",
+          "title": "Sri Ramadasu",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-12-oopiri",
+          "canonical_id": "oopiri",
+          "title": "Oopiri",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-13-soggade-chinni-nayana",
+          "canonical_id": "soggade-chinni-nayana",
+          "title": "Soggade Chinni Nayana",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-14-bangarraju",
+          "canonical_id": "bangarraju",
+          "title": "Bangarraju",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-15-king",
+          "canonical_id": "king",
+          "title": "King",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-16-ragada",
+          "canonical_id": "ragada",
+          "title": "Ragada",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-17-greeku-veerudu",
+          "canonical_id": "greeku-veerudu",
+          "title": "Greeku Veerudu",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-18-bhai",
+          "canonical_id": "bhai",
+          "title": "Bhai",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-19-manmadhudu-2",
+          "canonical_id": "manmadhudu-2",
+          "title": "Manmadhudu 2",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        },
+        {
+          "entry_id": "nagarjuna-20-the-ghost",
+          "canonical_id": "the-ghost",
+          "title": "The Ghost",
+          "release_year": null,
+          "hero_id": "nagarjuna",
+          "hero_name": "Nagarjuna"
+        }
+      ]
+    },
+    {
+      "id": "ram-pothineni",
+      "name": "Ram Pothineni",
+      "movies": [
+        {
+          "entry_id": "ram-pothineni-01-ready",
+          "canonical_id": "ready",
+          "title": "Ready",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-02-ismart-shankar",
+          "canonical_id": "ismart-shankar",
+          "title": "iSmart Shankar",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-03-nenu-sailaja",
+          "canonical_id": "nenu-sailaja",
+          "title": "Nenu Sailaja",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-04-devadasu",
+          "canonical_id": "devadasu",
+          "title": "Devadasu",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-05-kandireega",
+          "canonical_id": "kandireega",
+          "title": "Kandireega",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-06-hello-guru-prema-kosame",
+          "canonical_id": "hello-guru-prema-kosame",
+          "title": "Hello Guru Prema Kosame",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-07-vunnadhi-okate-zindagi",
+          "canonical_id": "vunnadhi-okate-zindagi",
+          "title": "Vunnadhi Okate Zindagi",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-08-maska",
+          "canonical_id": "maska",
+          "title": "Maska",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-09-jagadam",
+          "canonical_id": "jagadam",
+          "title": "Jagadam",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-10-rama-rama-krishna-krishna",
+          "canonical_id": "rama-rama-krishna-krishna",
+          "title": "Rama Rama Krishna Krishna",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-11-pandaga-chesko",
+          "canonical_id": "pandaga-chesko",
+          "title": "Pandaga Chesko",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-12-hyper",
+          "canonical_id": "hyper",
+          "title": "Hyper",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-13-red",
+          "canonical_id": "red",
+          "title": "Red",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-14-ongole-githa",
+          "canonical_id": "ongole-githa",
+          "title": "Ongole Githa",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-15-shivam",
+          "canonical_id": "shivam",
+          "title": "Shivam",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-16-endukante-premanta",
+          "canonical_id": "endukante-premanta",
+          "title": "Endukante... Premanta!",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-17-masala",
+          "canonical_id": "masala",
+          "title": "Masala",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-18-the-warriorr",
+          "canonical_id": "the-warriorr",
+          "title": "The Warriorr",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-19-skanda",
+          "canonical_id": "skanda",
+          "title": "Skanda",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        },
+        {
+          "entry_id": "ram-pothineni-20-double-ismart",
+          "canonical_id": "double-ismart",
+          "title": "Double iSmart",
+          "release_year": null,
+          "hero_id": "ram-pothineni",
+          "hero_name": "Ram Pothineni"
+        }
+      ]
+    },
+    {
+      "id": "naga-chaitanya",
+      "name": "Naga Chaitanya",
+      "movies": [
+        {
+          "entry_id": "naga-chaitanya-01-ye-maaya-chesave",
+          "canonical_id": "ye-maaya-chesave",
+          "title": "Ye Maaya Chesave",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-02-manam",
+          "canonical_id": "manam",
+          "title": "Manam",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-03-100-love",
+          "canonical_id": "100-love",
+          "title": "100% Love",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-04-majili",
+          "canonical_id": "majili",
+          "title": "Majili",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-05-premam",
+          "canonical_id": "premam",
+          "title": "Premam",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-06-rarandoi-veduka-chudham",
+          "canonical_id": "rarandoi-veduka-chudham",
+          "title": "Rarandoi Veduka Chudham",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-07-love-story",
+          "canonical_id": "love-story",
+          "title": "Love Story",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-08-bangarraju",
+          "canonical_id": "bangarraju",
+          "title": "Bangarraju",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-09-tadka-tadakha",
+          "canonical_id": "tadka-tadakha",
+          "title": "Tadka (Tadakha)",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-10-oka-laila-kosam",
+          "canonical_id": "oka-laila-kosam",
+          "title": "Oka Laila Kosam",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-11-venky-mama",
+          "canonical_id": "venky-mama",
+          "title": "Venky Mama",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-12-josh",
+          "canonical_id": "josh",
+          "title": "Josh",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-13-autonagar-surya",
+          "canonical_id": "autonagar-surya",
+          "title": "Autonagar Surya",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-14-sahasam-swasaga-sagipo",
+          "canonical_id": "sahasam-swasaga-sagipo",
+          "title": "Sahasam Swasaga Sagipo",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-15-shailaja-reddy-alludu",
+          "canonical_id": "shailaja-reddy-alludu",
+          "title": "Shailaja Reddy Alludu",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-16-savyasachi",
+          "canonical_id": "savyasachi",
+          "title": "Savyasachi",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-17-thank-you",
+          "canonical_id": "thank-you",
+          "title": "Thank You",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-18-custody",
+          "canonical_id": "custody",
+          "title": "Custody",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-19-dhada",
+          "canonical_id": "dhada",
+          "title": "Dhada",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        },
+        {
+          "entry_id": "naga-chaitanya-20-bejawada",
+          "canonical_id": "bejawada",
+          "title": "Bejawada",
+          "release_year": null,
+          "hero_id": "naga-chaitanya",
+          "hero_name": "Naga Chaitanya"
+        }
+      ]
+    },
+    {
+      "id": "gopichand",
+      "name": "Gopichand",
+      "movies": [
+        {
+          "entry_id": "gopichand-01-lakshyam",
+          "canonical_id": "lakshyam",
+          "title": "Lakshyam",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-02-varsham",
+          "canonical_id": "varsham",
+          "title": "Varsham",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-03-yagnam",
+          "canonical_id": "yagnam",
+          "title": "Yagnam",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-04-jayam",
+          "canonical_id": "jayam",
+          "title": "Jayam",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-05-loukyam",
+          "canonical_id": "loukyam",
+          "title": "Loukyam",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-06-ranam",
+          "canonical_id": "ranam",
+          "title": "Ranam",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-07-souryam",
+          "canonical_id": "souryam",
+          "title": "Souryam",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-08-golimaar",
+          "canonical_id": "golimaar",
+          "title": "Golimaar",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-09-seetimaarr",
+          "canonical_id": "seetimaarr",
+          "title": "Seetimaarr",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-10-sankham",
+          "canonical_id": "sankham",
+          "title": "Sankham",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-11-okkadunnadu",
+          "canonical_id": "okkadunnadu",
+          "title": "Okkadunnadu",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-12-nijam",
+          "canonical_id": "nijam",
+          "title": "Nijam",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-13-ontari",
+          "canonical_id": "ontari",
+          "title": "Ontari",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-14-wanted",
+          "canonical_id": "wanted",
+          "title": "Wanted",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-15-sahasam",
+          "canonical_id": "sahasam",
+          "title": "Sahasam",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-16-jil",
+          "canonical_id": "jil",
+          "title": "Jil",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-17-goutham-nanda",
+          "canonical_id": "goutham-nanda",
+          "title": "Goutham Nanda",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-18-chanakya",
+          "canonical_id": "chanakya",
+          "title": "Chanakya",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-19-pakka-commercial",
+          "canonical_id": "pakka-commercial",
+          "title": "Pakka Commercial",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        },
+        {
+          "entry_id": "gopichand-20-rama-banam",
+          "canonical_id": "rama-banam",
+          "title": "Rama Banam",
+          "release_year": null,
+          "hero_id": "gopichand",
+          "hero_name": "Gopichand"
+        }
+      ]
+    }
+  ]
+}
