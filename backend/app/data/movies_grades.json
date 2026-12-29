@@ -43,20 +43,20 @@
       "score": 60
     },
     "saaho": {
-      "grade": "B",
-      "score": 60
+      "grade": "C",
+      "score": 40
     },
     "bujjigadu": {
-      "grade": "B",
-      "score": 60
+      "grade": "A",
+      "score": 80
     },
     "ek-niranjan": {
       "grade": "B",
       "score": 60
     },
     "pournami": {
-      "grade": "C",
-      "score": 40
+      "grade": "B",
+      "score": 60
     },
     "munna": {
       "grade": "C",
@@ -75,8 +75,8 @@
       "score": 25
     },
     "adipurush": {
-      "grade": "D",
-      "score": 25
+      "grade": "E",
+      "score": 10
     },
     "eeswar": {
       "grade": "E",
@@ -107,16 +107,16 @@
       "score": 80
     },
     "sarrainodu": {
-      "grade": "A",
-      "score": 80
+      "grade": "B",
+      "score": 60
     },
     "julayi": {
       "grade": "A",
       "score": 80
     },
     "vedam": {
-      "grade": "A",
-      "score": 80
+      "grade": "S",
+      "score": 100
     },
     "desamuduru": {
       "grade": "B",
@@ -187,8 +187,8 @@
       "score": 80
     },
     "devara-part-1": {
-      "grade": "A",
-      "score": 80
+      "grade": "B",
+      "score": 60
     },
     "aadi": {
       "grade": "A",
@@ -207,8 +207,8 @@
       "score": 60
     },
     "adhurs": {
-      "grade": "B",
-      "score": 60
+      "grade": "A",
+      "score": 80
     },
     "jai-lava-kusa": {
       "grade": "B",
@@ -259,8 +259,8 @@
       "score": 60
     },
     "racha": {
-      "grade": "B",
-      "score": 60
+      "grade": "C",
+      "score": 40
     },
     "naayak": {
       "grade": "B",
@@ -283,12 +283,12 @@
       "score": 40
     },
     "game-changer": {
-      "grade": "C",
-      "score": 40
+      "grade": "E",
+      "score": 10
     },
     "vinaya-vidheya-rama": {
-      "grade": "D",
-      "score": 25
+      "grade": "E",
+      "score": 10
     },
     "acharya": {
       "grade": "D",
@@ -335,28 +335,28 @@
       "score": 80
     },
     "khaleja": {
-      "grade": "A",
-      "score": 80
+      "grade": "S",
+      "score": 100
     },
     "maharshi": {
       "grade": "B",
       "score": 60
     },
     "sarileru-neekevvaru": {
-      "grade": "B",
-      "score": 60
+      "grade": "C",
+      "score": 40
     },
     "guntur-kaaram": {
-      "grade": "B",
-      "score": 60
+      "grade": "C",
+      "score": 40
     },
     "1-nenokkadine": {
-      "grade": "B",
-      "score": 60
+      "grade": "D",
+      "score": 25
     },
     "sarkaru-vaari-paata": {
-      "grade": "B",
-      "score": 60
+      "grade": "C",
+      "score": 40
     },
     "athidhi": {
       "grade": "C",
@@ -395,8 +395,8 @@
       "score": 80
     },
     "jalsa": {
-      "grade": "A",
-      "score": 80
+      "grade": "S",
+      "score": 100
     },
     "thammudu": {
       "grade": "A",
@@ -451,8 +451,8 @@
       "score": 25
     },
     "agnyaathavaasi": {
-      "grade": "D",
-      "score": 25
+      "grade": "E",
+      "score": 10
     },
     "komaram-puli": {
       "grade": "E",
@@ -631,8 +631,8 @@
       "score": 80
     },
     "hi-nanna": {
-      "grade": "A",
-      "score": 80
+      "grade": "S",
+      "score": 100
     },
     "bhale-bhale-magadivoy": {
       "grade": "A",
@@ -667,12 +667,12 @@
       "score": 60
     },
     "ante-sundaraniki": {
-      "grade": "B",
-      "score": 60
+      "grade": "A",
+      "score": 80
     },
     "shyam-singha-roy": {
-      "grade": "B",
-      "score": 60
+      "grade": "A",
+      "score": 80
     },
     "saripodhaa-sanivaaram": {
       "grade": "B",
@@ -683,8 +683,8 @@
       "score": 60
     },
     "gang-leader-nani": {
-      "grade": "C",
-      "score": 40
+      "grade": "B",
+      "score": 60
     },
     "krishnarjuna-yudham": {
       "grade": "C",
@@ -723,8 +723,8 @@
       "score": 60
     },
     "dear-comrade": {
-      "grade": "C",
-      "score": 40
+      "grade": "B",
+      "score": 60
     },
     "nota": {
       "grade": "C",
@@ -771,8 +771,8 @@
       "score": 80
     },
     "venky": {
-      "grade": "A",
-      "score": 80
+      "grade": "S",
+      "score": 100
     },
     "dubai-seenu": {
       "grade": "A",
@@ -787,8 +787,8 @@
       "score": 80
     },
     "dhamaka": {
-      "grade": "B",
-      "score": 60
+      "grade": "C",
+      "score": 40
     },
     "krack": {
       "grade": "B",
@@ -847,8 +847,8 @@
       "score": 100
     },
     "aadavari-matalaku-arthale-verule": {
-      "grade": "A",
-      "score": 80
+      "grade": "S",
+      "score": 100
     },
     "drushyam": {
       "grade": "A",
@@ -939,8 +939,8 @@
       "score": 80
     },
     "manmadhudu": {
-      "grade": "A",
-      "score": 80
+      "grade": "S",
+      "score": 100
     },
     "santosham": {
       "grade": "A",
@@ -955,8 +955,8 @@
       "score": 80
     },
     "oopiri": {
-      "grade": "A",
-      "score": 80
+      "grade": "S",
+      "score": 100
     },
     "soggade-chinni-nayana": {
       "grade": "A",
@@ -1023,8 +1023,8 @@
       "score": 60
     },
     "jagadam": {
-      "grade": "B",
-      "score": 60
+      "grade": "A",
+      "score": 80
     },
     "rama-rama-krishna-krishna": {
       "grade": "B",
@@ -1063,8 +1063,8 @@
       "score": 25
     },
     "skanda": {
-      "grade": "D",
-      "score": 25
+      "grade": "E",
+      "score": 10
     },
     "double-ismart": {
       "grade": "E",
@@ -1115,8 +1115,8 @@
       "score": 40
     },
     "shailaja-reddy-alludu": {
-      "grade": "C",
-      "score": 40
+      "grade": "D",
+      "score": 25
     },
     "savyasachi": {
       "grade": "D",
@@ -1175,8 +1175,8 @@
       "score": 60
     },
     "okkadunnadu": {
-      "grade": "B",
-      "score": 60
+      "grade": "A",
+      "score": 80
     },
     "nijam": {
       "grade": "B",
@@ -1191,8 +1191,8 @@
       "score": 40
     },
     "sahasam": {
-      "grade": "B",
-      "score": 60
+      "grade": "A",
+      "score": 80
     },
     "jil": {
       "grade": "C",

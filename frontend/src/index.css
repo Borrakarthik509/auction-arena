@@ -4,34 +4,49 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #D5D9E0;
-  --color-surface: #ECEFF4;
-  --color-surface-subtle: #DDE1E8;
-  --color-obsidian: #18181B;
-  --color-border: #C4CAD4;
-  --color-border-strong: #AEB5C2;
-  --color-ink: #18181B;
-  --color-ink-secondary: #3F3F46;
-  --color-ink-muted: #52525B;
-  --color-accent: #9F1239;
-  --color-accent-soft: #F3E5E8;
-  --color-gold: #D97706;
-  --color-p1: #047857;
-  --color-p1-soft: #DCECE6;
-  --color-p2: #9F1239;
-  --color-p2-soft: #F3E5E8;
-  --color-danger: #DC2626;
-  --color-danger-soft: #F8E4E6;
+  /* Midnight Gold design tokens */
+  --color-canvas: #0D0D10;
+  --color-surface: #15151A;
+  --color-surface-elevated: #1A1A21;
+  --color-surface-subtle: #111115;
+  --color-border: #26262F;
+  --color-border-strong: #353542;
+
+  --color-ink: #F4F3EF;
+  --color-ink-secondary: #B4B2AC;
+  --color-ink-muted: #7F7E79;
+
+  --color-gold: #C9A24B;
+  --color-gold-bright: #D8B767;
+  --color-gold-soft: rgba(201, 162, 75, 0.12);
+
+  --color-emerald: #10B981;
+  --color-emerald-soft: rgba(16, 185, 129, 0.12);
+
+  --color-silver: #B8C0CC;
+  --color-bronze: #C08B5C;
+  --color-danger: #EF4444;
+  --color-danger-soft: rgba(239, 68, 68, 0.12);
 }
 
 @layer base {
-  html,
+  html {
+    background-color: var(--color-canvas);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
+    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201, 162, 75, 0.06), transparent 65%);
     color: var(--color-ink);
     -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    touch-action: manipulation;
   }
 
   button:not(:disabled) {
@@ -48,23 +63,28 @@
   }
 }
 
-/* Smoked graphite charcoal stage with burgundy & bronze cinema glow */
-.cinema-stage-bg {
-  background-color: #18181B;
-  background-image:
-    radial-gradient(ellipse 85% 65% at 12% -15%, rgba(159, 18, 57, 0.42), transparent 68%),
-    radial-gradient(ellipse 65% 55% at 95% 115%, rgba(180, 83, 9, 0.28), transparent 68%),
-    linear-gradient(155deg, #18181B 0%, #24191E 52%, #18181B 100%);
+/* Midnight Gold surfaces — restrained depth, zero neon */
+.card-elevated {
+  background-color: #15151A;
+  border: 1px solid #26262F;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 12px 30px -20px rgba(0, 0, 0, 0.72);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Satin light silver elevated cards (zero stark white) */
-.card-elevated {
-  background: linear-gradient(180deg, #EEF1F5 0%, #E5E9F0 100%);
-  border: 1px solid rgba(24, 24, 27, 0.11);
+.cinema-stage-bg {
+  background-color: #141418;
+  background-image:
+    radial-gradient(ellipse 75% 60% at 50% 0%, rgba(201, 162, 75, 0.11), transparent 68%),
+    linear-gradient(180deg, #18181E 0%, #121216 100%);
+  border: 1px solid #2A2A34;
+}
+
+.mobile-sheet-shadow {
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.55) inset,
-    0 2px 6px rgba(24, 24, 27, 0.05),
-    0 12px 28px -18px rgba(24, 24, 27, 0.22);
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 -12px 32px -12px rgba(0, 0, 0, 0.78);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -75,10 +95,11 @@
   scrollbar-width: none;
 }
 
+/* Restrained, crisp animations */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -89,7 +110,7 @@
 @keyframes popIn {
   from {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.97);
   }
   to {
     opacity: 1;
@@ -97,12 +118,57 @@
   }
 }
 
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0.5;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseBid {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 @keyframes coinFlipHeads {
   0% {
-    transform: rotateY(0deg) scale(0.92);
+    transform: rotateY(0deg) scale(0.94);
   }
   50% {
-    transform: rotateY(720deg) scale(1.08);
+    transform: rotateY(720deg) scale(1.05);
   }
   100% {
     transform: rotateY(1440deg) scale(1);
@@ -111,38 +177,52 @@
 
 @keyframes coinFlipTails {
   0% {
-    transform: rotateY(0deg) scale(0.92);
+    transform: rotateY(0deg) scale(0.94);
   }
   50% {
-    transform: rotateY(810deg) scale(1.08);
+    transform: rotateY(810deg) scale(1.05);
   }
   100% {
     transform: rotateY(1620deg) scale(1);
   }
 }
 
-@keyframes pulseBid {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.07);
-  }
+@keyframes statusPulse {
+  0%,
   100% {
-    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
   }
 }
 
 .animate-fade-up {
-  animation: fadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .animate-pop-in {
-  animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-stage-enter {
+  animation: stageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .animate-pulse-bid {
-  animation: pulseBid 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pulseBid 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-status-pulse {
+  animation: statusPulse 1.6s ease-in-out infinite;
 }
 
 .coin-stage {
@@ -165,17 +245,21 @@
 }
 
 .coin-spin-heads {
-  animation: coinFlipHeads 1.35s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+  animation: coinFlipHeads 1.3s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
 }
 
 .coin-spin-tails {
-  animation: coinFlipTails 1.35s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+  animation: coinFlipTails 1.3s cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up,
   .animate-pop-in,
+  .animate-stage-enter,
+  .animate-sheet-up,
+  .animate-slide-down,
   .animate-pulse-bid,
+  .animate-status-pulse,
   .coin-spin-heads,
   .coin-spin-tails {
     animation: none !important;

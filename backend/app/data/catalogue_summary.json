@@ -12,7 +12,7 @@
     "prabhas": {
       "name": "Prabhas",
       "movie_count": 20,
-      "total_score": 1260
+      "total_score": 1265
     },
     "allu-arjun": {
       "name": "Allu Arjun",
@@ -27,17 +27,17 @@
     "ram-charan": {
       "name": "Ram Charan",
       "movie_count": 15,
-      "total_score": 875
+      "total_score": 810
     },
     "mahesh-babu": {
       "name": "Mahesh Babu",
       "movie_count": 20,
-      "total_score": 1315
+      "total_score": 1240
     },
     "pawan-kalyan": {
       "name": "Pawan Kalyan",
       "movie_count": 20,
-      "total_score": 1200
+      "total_score": 1205
     },
     "chiranjeevi": {
       "name": "Chiranjeevi",
@@ -52,12 +52,12 @@
     "nani": {
       "name": "Nani",
       "movie_count": 20,
-      "total_score": 1290
+      "total_score": 1370
     },
     "vijay-deverakonda": {
       "name": "Vijay Deverakonda",
       "movie_count": 15,
-      "total_score": 805
+      "total_score": 825
     },
     "ravi-teja": {
       "name": "Ravi Teja",
@@ -67,32 +67,32 @@
     "venkatesh": {
       "name": "Venkatesh",
       "movie_count": 20,
-      "total_score": 1415
+      "total_score": 1435
     },
     "nagarjuna": {
       "name": "Nagarjuna",
       "movie_count": 20,
-      "total_score": 1415
+      "total_score": 1455
     },
     "ram-pothineni": {
       "name": "Ram Pothineni",
       "movie_count": 20,
-      "total_score": 1035
+      "total_score": 1040
     },
     "naga-chaitanya": {
       "name": "Naga Chaitanya",
       "movie_count": 20,
-      "total_score": 1055
+      "total_score": 1040
     },
     "gopichand": {
       "name": "Gopichand",
       "movie_count": 20,
-      "total_score": 1100
+      "total_score": 1140
     }
   },
   "expected_total_entries": 310,
   "expected_unique_canonical_movies": 303,
-  "expected_total_score": 19360,
+  "expected_total_score": 19420,
   "shared_canonical_movies": {
     "varsham": [
       "prabhas",

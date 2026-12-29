@@ -28,27 +28,27 @@ def test_loads_all_310_entries_and_303_canonical_movies(catalogue: MovieCatalogu
     assert report.errors == []
     assert report.total_entries == 310
     assert report.unique_canonical_movies == 303
-    assert report.total_score == 19360
+    assert report.total_score == 19420
 
 
 def test_exact_hero_totals_for_all_16_heroes(catalogue: MovieCatalogue) -> None:
     expected = {
-        "prabhas": ("Prabhas", 20, 1260),
+        "prabhas": ("Prabhas", 20, 1265),
         "allu-arjun": ("Allu Arjun", 20, 1260),
         "jr-ntr": ("Jr NTR", 20, 1325),
-        "ram-charan": ("Ram Charan", 15, 875),
-        "mahesh-babu": ("Mahesh Babu", 20, 1315),
-        "pawan-kalyan": ("Pawan Kalyan", 20, 1200),
+        "ram-charan": ("Ram Charan", 15, 810),
+        "mahesh-babu": ("Mahesh Babu", 20, 1240),
+        "pawan-kalyan": ("Pawan Kalyan", 20, 1205),
         "chiranjeevi": ("Chiranjeevi", 20, 1395),
         "nandamuri-balakrishna": ("Nandamuri Balakrishna", 20, 1300),
-        "nani": ("Nani", 20, 1290),
-        "vijay-deverakonda": ("Vijay Deverakonda", 15, 805),
+        "nani": ("Nani", 20, 1370),
+        "vijay-deverakonda": ("Vijay Deverakonda", 15, 825),
         "ravi-teja": ("Ravi Teja", 20, 1315),
-        "venkatesh": ("Venkatesh", 20, 1415),
-        "nagarjuna": ("Nagarjuna", 20, 1415),
-        "ram-pothineni": ("Ram Pothineni", 20, 1035),
-        "naga-chaitanya": ("Naga Chaitanya", 20, 1055),
-        "gopichand": ("Gopichand", 20, 1100),
+        "venkatesh": ("Venkatesh", 20, 1435),
+        "nagarjuna": ("Nagarjuna", 20, 1455),
+        "ram-pothineni": ("Ram Pothineni", 20, 1040),
+        "naga-chaitanya": ("Naga Chaitanya", 20, 1040),
+        "gopichand": ("Gopichand", 20, 1140),
     }
     report_by_id = {h.hero_id: h for h in catalogue.validation_report.heroes}
     assert set(report_by_id.keys()) == set(expected.keys())
@@ -74,8 +74,8 @@ def test_exact_grade_to_point_mapping_and_distribution(catalogue: MovieCatalogue
             counts[grade] += 1
             total_hero_score += score
 
-    assert total_hero_score == 19360
-    assert counts == {"S": 43, "A": 87, "B": 90, "C": 42, "D": 36, "E": 12}
+    assert total_hero_score == 19420
+    assert counts == {"S": 51, "A": 84, "B": 81, "C": 43, "D": 34, "E": 17}
 
 
 def test_distinct_same_title_films_keep_separate_grades(catalogue: MovieCatalogue) -> None:
@@ -87,13 +87,13 @@ def test_distinct_same_title_films_keep_separate_grades(catalogue: MovieCatalogu
     assert catalogue.get_secret_grade(pk_kushi[0].canonical_id) == ("S", 100)
     assert catalogue.get_secret_grade(vd_kushi[0].canonical_id) == ("B", 60)
 
-    # Gang Leader: Chiranjeevi (A/80) vs Nani (C/40)
+    # Gang Leader: Chiranjeevi (A/80) vs Nani (B/60)
     ch_gl = [e for e in catalogue.get_hero_entries("chiranjeevi") if e.title == "Gang Leader"]
     nn_gl = [e for e in catalogue.get_hero_entries("nani") if e.title == "Gang Leader"]
     assert len(ch_gl) == 1 and len(nn_gl) == 1
     assert ch_gl[0].canonical_id != nn_gl[0].canonical_id
     assert catalogue.get_secret_grade(ch_gl[0].canonical_id) == ("A", 80)
-    assert catalogue.get_secret_grade(nn_gl[0].canonical_id) == ("C", 40)
+    assert catalogue.get_secret_grade(nn_gl[0].canonical_id) == ("B", 60)
 
 
 def test_public_movie_file_has_no_grades_or_scores() -> None:

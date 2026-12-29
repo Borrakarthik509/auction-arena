@@ -626,11 +626,11 @@ def test_scoring_tie_break_by_remaining_budget_and_exact_draw(catalogue: MovieCa
         "dookudu",          # A 80 -> p1
         "srimanthudu",      # A 80 -> p2
         "murari",           # A 80 -> p1
-        "khaleja",          # A 80 -> p2
+        "businessman",      # A 80 -> p2
         "maharshi",         # B 60 -> p1
-        "guntur-kaaram",    # B 60 -> p2
-        "1-nenokkadine",    # B 60 -> p1
-        "sarileru-neekevvaru",  # B 60 -> p2
+        "billa",            # B 60 -> p2
+        "desamuduru",       # B 60 -> p1
+        "bunny",            # B 60 -> p2
         "athidhi",          # C 40 -> p1
         "arjun",            # C 40 -> p2
     ]

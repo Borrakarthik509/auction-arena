@@ -137,17 +137,17 @@ Automatic allocation is strictly branched by player count in `_check_auto_alloca
 ## 6. Movie Catalogue & Secret Grade Security
 
 ### Dataset Structure (Validated on Startup)
-- **16 Heroes** · **310 hero-associated entries** · **303 unique canonical movies** · **19,360 total score**
+- **16 Heroes** · **310 hero-associated entries** · **303 unique canonical movies** · **19,420 total score**
 - **Grade-to-point mapping** (`catalogue_summary.json`):
 
 | Grade | Points | Entries in Catalogue |
 |---|---:|---:|
-| **S** | 100 | 43 |
-| **A** | 80 | 87 |
-| **B** | 60 | 90 |
-| **C** | 40 | 42 |
-| **D** | 25 | 36 |
-| **E** | 10 | 12 |
+| **S** | 100 | 51 |
+| **A** | 80 | 84 |
+| **B** | 60 | 81 |
+| **C** | 40 | 43 |
+| **D** | 25 | 34 |
+| **E** | 10 | 17 |
 
 ### Duplicate & Same-Title Handling
 - **7 shared films across heroes** are preserved under each hero's catalogue, assigned **one canonical ID**, and deduplicated in any combined Multi-Hero pool so a movie never appears twice in the same match:
@@ -160,7 +160,7 @@ Automatic allocation is strictly branched by player count in `_check_auto_alloca
   - `Venky Mama` (Venkatesh, Naga Chaitanya)
 - **Distinct films that share a title** keep separate canonical IDs and their own grades:
   - `Kushi` — Pawan Kalyan (`S`, `100`) vs Vijay Deverakonda (`B`, `60`)
-  - `Gang Leader` — Chiranjeevi (`A`, `80`) vs Nani (`C`, `40`)
+  - `Gang Leader` — Chiranjeevi (`A`, `80`) vs Nani (`B`, `60`)
 
 ### Startup Integrity Checks (`catalogue.py`)
 Every time the backend boots, it verifies:
@@ -168,7 +168,7 @@ Every time the backend boots, it verifies:
 2. Every secret grade in `movies_grades.json` matches the official grade-to-point scale.
 3. No orphan grades, duplicate `entry_id`s, or conflicting shared metadata.
 4. Every one of the 16 hero counts and score sums matches `catalogue_summary.json`.
-5. Global totals equal `310` entries, `303` unique canonical movies, and `19,360` points.
+5. Global totals equal `310` entries, `303` unique canonical movies, and `19,420` points.
 
 If any check fails, the server **refuses to start** rather than silently altering grades.
 

@@ -6,7 +6,6 @@ interface CoinTossProps {
   player1Name: string;
   player2Name: string;
   playerCount?: number;
-  /** Called once the coin animation & reveal finish (local mode triggers /begin). */
   onComplete?: () => void;
   durationMs?: number;
 }
@@ -36,18 +35,18 @@ export function CoinToss({
   const isTwoPlayer = playerCount === 2;
 
   return (
-    <div className="mx-auto flex min-h-[65vh] max-w-md flex-col items-center justify-center px-4 text-center">
-      <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#8E8A82]">
+    <div className="mx-auto flex min-h-[65dvh] max-w-md flex-col items-center justify-center px-4 text-center">
+      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A24B]">
         {isTwoPlayer ? "Opening Coin Toss" : `Opening Draw · ${playerCount} Players`}
       </p>
-      <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#141413]">
-        Deciding who opens Movie 1
+      <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F4F3EF]">
+        Deciding who opens Round 1
       </h2>
       {isTwoPlayer && (
-        <p className="mt-2 text-sm text-[#5F5C56]">
-          Heads: <span className="font-semibold text-[#0F766E]">{player1Name}</span>
-          <span className="mx-2 text-[#D1CCC0]">·</span>
-          Tails: <span className="font-semibold text-rose-800">{player2Name}</span>
+        <p className="mt-2 text-sm text-[#B4B2AC]">
+          Heads: <span className="font-semibold text-emerald-400">{player1Name}</span>
+          <span className="mx-2 text-[#3A3A47]">·</span>
+          Tails: <span className="font-semibold text-[#DFC072]">{player2Name}</span>
         </p>
       )}
 
@@ -57,19 +56,19 @@ export function CoinToss({
             isHeads ? "coin-spin-heads" : "coin-spin-tails"
           }`}
         >
-          <div className="coin-face flex flex-col items-center justify-center rounded-full border-4 border-[#0F766E]/25 bg-[#ECEFF4] shadow-lg">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#0F766E]">
+          <div className="coin-face flex flex-col items-center justify-center rounded-full border-2 border-emerald-500/45 bg-[#17171D] shadow-xl">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-emerald-400">
               {isTwoPlayer ? "Heads" : "Draw"}
             </span>
-            <span className="mt-1 text-2xl font-extrabold text-[#141413]">
+            <span className="mt-1 text-2xl font-bold text-[#F4F3EF]">
               {isTwoPlayer ? "H" : "★"}
             </span>
           </div>
-          <div className="coin-face coin-face-back flex flex-col items-center justify-center rounded-full border-4 border-rose-800/25 bg-[#ECEFF4] shadow-lg">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-rose-800">
+          <div className="coin-face coin-face-back flex flex-col items-center justify-center rounded-full border-2 border-[#C9A24B]/55 bg-[#17171D] shadow-xl">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#C9A24B]">
               {isTwoPlayer ? "Tails" : "Start"}
             </span>
-            <span className="mt-1 text-2xl font-extrabold text-[#141413]">
+            <span className="mt-1 text-2xl font-bold text-[#F4F3EF]">
               {isTwoPlayer ? "T" : "1"}
             </span>
           </div>
@@ -78,18 +77,18 @@ export function CoinToss({
 
       <div className="min-h-[68px]">
         {revealed ? (
-          <div className="animate-fade-up rounded-2xl border border-[#C4CAD4] bg-[#ECEFF4] px-6 py-4 shadow-sm">
+          <div className="animate-fade-up rounded-2xl border border-[#C9A24B]/35 bg-[#17171D] px-6 py-4">
             {isTwoPlayer && (
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#B45309]">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#C9A24B]">
                 {isHeads ? "Heads" : "Tails"}
               </p>
             )}
-            <p className="mt-1 text-base font-bold text-[#141413]">
-              {coinToss.starting_player_name} starts the opening bid at 1 pt
+            <p className="mt-1 text-base font-semibold text-[#F4F3EF]">
+              {coinToss.starting_player_name} opens bidding at 1 pt
             </p>
           </div>
         ) : (
-          <p className="text-sm font-medium text-[#8E8A82]">
+          <p className="text-sm font-medium text-[#7F7E79]">
             {isTwoPlayer ? "Tossing coin…" : "Drawing first bidder…"}
           </p>
         )}

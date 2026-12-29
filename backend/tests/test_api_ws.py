@@ -530,3 +530,134 @@ def test_only_host_can_change_lobby_heroes(client: TestClient) -> None:
                 and m["state"]["hero_mode"] == "multi",
             )
             assert updated["state"]["selected_hero_ids"] == ["prabhas", "allu-arjun"]
+
+
+def test_host_remove_player_pause_resume_and_postgame_rejoin_rematch(
+    client: TestClient,
+) -> None:
+    c1 = client.post("/api/rooms", json={"player_name": "Host", "hero_id": "prabhas"})
+    rc = c1.json()["room_code"]
+    t1 = c1.json()["player_token"]
+    c2 = client.post(f"/api/rooms/{rc}/join", json={"player_name": "P2"})
+    t2 = c2.json()["player_token"]
+    c3 = client.post(f"/api/rooms/{rc}/join", json={"player_name": "P3"})
+    t3 = c3.json()["player_token"]
+
+    with client.websocket_connect(f"/ws/rooms/{rc}?token={t1}") as ws1:
+        _recv_until(ws1, lambda m: m["type"] == "connected")
+        with client.websocket_connect(f"/ws/rooms/{rc}?token={t2}") as ws2:
+            _recv_until(ws2, lambda m: m["type"] == "connected")
+            with client.websocket_connect(f"/ws/rooms/{rc}?token={t3}") as ws3:
+                _recv_until(ws3, lambda m: m["type"] == "connected")
+
+                # Non-host cannot kick
+                ws2.send_json({"type": "kick_player", "player_id": "player_3"})
+                err_k = _recv_until(ws2, lambda m: m["type"] == "error")
+                assert err_k["code"] == "HOST_ONLY"
+
+                # Host removes player_3 before game starts
+                ws1.send_json({"type": "kick_player", "player_id": "player_3"})
+                kicked = _recv_until(ws3, lambda m: m["type"] == "kicked")
+                assert "removed" in kicked["message"].lower()
+
+            after_kick = _recv_until(
+                ws1,
+                lambda m: m["type"] == "state_update"
+                and m["state"]["player_order"] == ["player_1", "player_2"],
+            )
+            assert "player_3" not in after_kick["state"]["players"]
+
+            # Start 2-player game
+            ws1.send_json({"type": "ready", "ready": True})
+            ws2.send_json({"type": "ready", "ready": True})
+            b1 = _recv_until(
+                ws1,
+                lambda m: m["type"] == "state_update" and m["state"]["phase"] == "bidding",
+            )
+
+            # Non-host cannot pause
+            ws2.send_json({"type": "pause_game"})
+            err_p = _recv_until(ws2, lambda m: m["type"] == "error")
+            assert err_p["code"] == "HOST_ONLY"
+
+            # Host pauses -> timer freezes & bid rejected with AUCTION_PAUSED
+            ws1.send_json({"type": "pause_game"})
+            paused = _recv_until(
+                ws2,
+                lambda m: m["type"] == "state_update" and m["state"]["is_paused"] is True,
+            )
+            assert paused["state"]["paused_by_name"] == "Host"
+            assert paused["state"]["turn_deadline_epoch_ms"] is None
+
+            ws2.send_json(
+                {
+                    "type": "bid",
+                    "amount": 2,
+                    "round_number": 1,
+                    "turn_seq": paused["state"]["turn_seq"],
+                    "bid_id": "paused-bid",
+                }
+            )
+            err_b = _recv_until(ws2, lambda m: m["type"] == "error")
+            assert err_b["code"] == "AUCTION_PAUSED"
+
+            # Sleep past normal 0.6s timer -> MUST remain paused at Round 1!
+            time.sleep(0.7)
+            ws1.send_json({"type": "sync"})
+            synced = _recv_until(ws1, lambda m: m["type"] == "state_update")
+            assert synced["state"]["is_paused"] is True
+            assert synced["state"]["round_number"] == 1
+
+            # Host resumes -> timer restarts cleanly
+            ws1.send_json({"type": "resume_game"})
+            resumed = _recv_until(
+                ws2,
+                lambda m: m["type"] == "state_update" and m["state"]["is_paused"] is False,
+            )
+            assert resumed["state"]["turn_deadline_epoch_ms"] is not None
+
+            # Finish game via fast passes (or waiting for completion)
+            st = resumed["state"]
+            while st["phase"] != "completed":
+                if st["phase"] == "bidding":
+                    tp = st["current_turn_player_id"]
+                    tws = ws1 if tp == "player_1" else ws2
+                    tws.send_json(
+                        {
+                            "type": "pass",
+                            "round_number": st["round_number"],
+                            "turn_seq": st["turn_seq"],
+                        }
+                    )
+                st = _recv_until(
+                    ws1,
+                    lambda m: m["type"] == "state_update"
+                    and (
+                        m["state"]["phase"] == "completed"
+                        or m["state"]["turn_seq"] != st["turn_seq"]
+                    ),
+                    max_msgs=40,
+                )["state"]
+
+            # Post-game: host returns room to lobby AND a new player can join for rematch!
+            ws1.send_json({"type": "return_to_lobby"})
+            lobby_st = _recv_until(
+                ws2,
+                lambda m: m["type"] == "state_update" and m["state"]["phase"] == "waiting",
+                max_msgs=60,
+            )
+            assert lobby_st["state"]["players"]["player_1"]["ready"] is False
+            assert lobby_st["state"]["players"]["player_2"]["ready"] is False
+
+            c4 = client.post(f"/api/rooms/{rc}/join", json={"player_name": "Newcomer"})
+            assert c4.status_code == 200
+            assert len(c4.json()["state"]["player_order"]) == 3
+
+            # Host starts rematch immediately with all 3 players!
+            ws1.send_json({"type": "start_game"})
+            rematch = _recv_until(
+                ws2,
+                lambda m: m["type"] == "state_update"
+                and m["state"]["phase"] in ("coin_toss", "bidding"),
+            )
+            assert len(rematch["state"]["player_order"]) == 3

@@ -1,4 +1,4 @@
-import { Wifi, WifiOff, MonitorSmartphone, Loader2 } from "lucide-react";
+import { Loader2, MonitorSmartphone, Wifi, WifiOff } from "lucide-react";
 import type { ConnectionStatus, GameMode } from "../types/game";
 
 interface ConnectionBadgeProps {
@@ -10,9 +10,9 @@ interface ConnectionBadgeProps {
 export function ConnectionBadge({ mode, status, roomCode }: ConnectionBadgeProps) {
   if (mode === "local") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C4CAD4] bg-[#ECEFF4] px-2.5 py-1 text-xs font-medium text-[#5F5C56]">
-        <MonitorSmartphone className="h-3.5 w-3.5 text-[#0F766E]" />
-        Local Mode
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2C2C36] bg-[#17171D] px-2.5 py-1 font-mono text-[10px] font-medium text-[#B4B2AC] sm:text-[11px]">
+        <MonitorSmartphone className="h-3 w-3 text-[#C9A24B]" />
+        <span>Local</span>
       </span>
     );
   }
@@ -20,22 +20,22 @@ export function ConnectionBadge({ mode, status, roomCode }: ConnectionBadgeProps
   const labelMap: Record<ConnectionStatus, string> = {
     idle: "Offline",
     connecting: "Connecting…",
-    connected: roomCode ? `Live · ${roomCode}` : "Connected",
+    connected: roomCode ? roomCode : "Live",
     reconnecting: "Reconnecting…",
-    disconnected: "Disconnected",
+    disconnected: "Offline",
   };
 
   const styleMap: Record<ConnectionStatus, string> = {
-    idle: "border-[#C4CAD4] bg-[#ECEFF4] text-[#8E8A82]",
-    connecting: "border-amber-200 bg-amber-50 text-amber-800",
-    connected: "border-emerald-200 bg-emerald-50 text-emerald-800",
-    reconnecting: "border-amber-200 bg-amber-50 text-amber-800",
-    disconnected: "border-rose-200 bg-rose-50 text-rose-700",
+    idle: "border-[#2C2C36] bg-[#17171D] text-[#7F7E79]",
+    connecting: "border-[#C9A24B]/35 bg-[#C9A24B]/10 text-[#DFC072]",
+    connected: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+    reconnecting: "border-[#C9A24B]/35 bg-[#C9A24B]/10 text-[#DFC072]",
+    disconnected: "border-rose-500/30 bg-rose-500/10 text-rose-300",
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium ${styleMap[status]}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium sm:text-[11px] ${styleMap[status]}`}
     >
       {status === "connecting" || status === "reconnecting" ? (
         <Loader2 className="h-3 w-3 animate-spin" />

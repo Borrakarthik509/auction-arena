@@ -111,6 +111,7 @@ async def create_local_game(
             player_specs=player_specs,
             hero_mode=hero_mode,
             selected_hero_ids=selected_heroes,
+            auction_mode=payload.auction_mode,
         )
     except AuctionError as exc:
         raise HTTPException(
@@ -280,6 +281,48 @@ async def local_timeout(
         return engine.to_public_state()
 
 
+@router.post("/local/games/{game_id}/pause", response_model=AuctionPublicState)
+async def local_pause(game_id: str, request: Request) -> AuctionPublicState:
+    rm = request.app.state.room_manager
+    try:
+        engine, lock = rm.get_local_game(game_id)
+    except AuctionError as exc:
+        raise HTTPException(
+            status_code=_error_status(exc.code),
+            detail={"code": exc.code, "message": exc.message},
+        ) from exc
+
+    async with lock:
+        try:
+            return engine.pause_auction(actor_name="Local")
+        except AuctionError as exc:
+            raise HTTPException(
+                status_code=_error_status(exc.code),
+                detail={"code": exc.code, "message": exc.message},
+            ) from exc
+
+
+@router.post("/local/games/{game_id}/resume", response_model=AuctionPublicState)
+async def local_resume(game_id: str, request: Request) -> AuctionPublicState:
+    rm = request.app.state.room_manager
+    try:
+        engine, lock = rm.get_local_game(game_id)
+    except AuctionError as exc:
+        raise HTTPException(
+            status_code=_error_status(exc.code),
+            detail={"code": exc.code, "message": exc.message},
+        ) from exc
+
+    async with lock:
+        try:
+            return engine.resume_auction()
+        except AuctionError as exc:
+            raise HTTPException(
+                status_code=_error_status(exc.code),
+                detail={"code": exc.code, "message": exc.message},
+            ) from exc
+
+
 @router.get("/local/games/{game_id}/results", response_model=GameResults)
 async def local_results(game_id: str, request: Request) -> GameResults:
     rm = request.app.state.room_manager
@@ -318,6 +361,7 @@ async def create_room(
             hero_mode=payload.hero_mode,
             hero_id=payload.hero_id,
             selected_hero_ids=payload.selected_hero_ids,
+            auction_mode=payload.auction_mode,
         )
     except AuctionError as exc:
         raise HTTPException(

@@ -42,7 +42,11 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Literal, Optional
 
-from app.engine.catalogue import MovieCatalogue, select_auction_movies_from_heroes
+from app.engine.catalogue import (
+    MovieCatalogue,
+    build_candidate_pool,
+    select_auction_movies_from_heroes,
+)
 from app.engine.fallback import (
     FallbackPolicyName,
     allocate_remaining_movies_fallback,
@@ -50,6 +54,7 @@ from app.engine.fallback import (
 )
 from app.models.schemas import (
     AuctionEvent,
+    AuctionMode,
     AuctionPublicState,
     CoinSide,
     CoinTossState,
@@ -131,6 +136,7 @@ class AuctionEngine:
         player_2_name: Optional[str] = None,
         player_2_hero_id: Optional[str] = None,
         mode: GameMode = "local",
+        auction_mode: AuctionMode = "classic",
         game_id: Optional[str] = None,
         room_code: Optional[str] = None,
         initial_budget: int = 25,
@@ -227,22 +233,17 @@ class AuctionEngine:
                 ready=True,
             )
 
-        expected_total = len(self.player_order) * movies_per_player
-        resolved_total = total_movies if total_movies is not None else expected_total
-        if resolved_total != expected_total:
-            raise ValueError(
-                f"total_movies ({resolved_total}) must equal players ({len(self.player_order)}) * movies_per_player ({movies_per_player})"
-            )
-
         self.game_id = game_id or uuid.uuid4().hex
         self.mode: GameMode = mode
+        self.auction_mode: AuctionMode = auction_mode
         self.room_code = room_code
         self.initial_budget = initial_budget
         self.movies_per_player = movies_per_player
-        self.total_movies = resolved_total
         self.opening_bid = opening_bid
         self.min_bid_increment = min_bid_increment
-        self.is_open_bidding: bool = len(self.player_order) > 2
+        self.is_open_bidding: bool = (
+            self.auction_mode == "open_auction" or len(self.player_order) > 2
+        )
         self.turn_duration_seconds = (
             open_bidding_timer_seconds if self.is_open_bidding else turn_duration_seconds
         )
@@ -250,24 +251,50 @@ class AuctionEngine:
         self.fallback_policy: FallbackPolicyName = fallback_policy
         self._rng = rng if rng is not None else random.SystemRandom()
 
-        if selected_movies is not None:
-            if len(selected_movies) != resolved_total:
-                raise ValueError(f"Expected {resolved_total} selected movies")
-            ids = [m.canonical_id for m in selected_movies]
-            if len(set(ids)) != len(ids):
-                raise ValueError("Selected movies must be unique by canonical_id")
-            self._movies = list(selected_movies)
-            self.pool_size = len(selected_movies)
+        if self.auction_mode == "open_auction":
+            if selected_movies is not None:
+                if not selected_movies:
+                    raise AuctionError("INSUFFICIENT_MOVIES", "Select at least one movie.")
+                ids = [m.canonical_id for m in selected_movies]
+                if len(set(ids)) != len(ids):
+                    raise ValueError("Selected movies must be unique by canonical_id")
+                self._movies = list(selected_movies)
+                self.pool_size = len(selected_movies)
+            else:
+                pool = build_candidate_pool(catalogue, dedup_heroes)
+                if not pool:
+                    raise AuctionError("INSUFFICIENT_MOVIES", "Selected heroes have no movies.")
+                self._rng.shuffle(pool)
+                self._movies = pool
+                self.pool_size = len(pool)
+            self.total_movies = len(self._movies)
         else:
-            try:
-                self._movies, self.pool_size = select_auction_movies_from_heroes(
-                    catalogue,
-                    dedup_heroes,
-                    count=resolved_total,
-                    rng=self._rng,
+            expected_total = len(self.player_order) * movies_per_player
+            resolved_total = total_movies if total_movies is not None else expected_total
+            if resolved_total != expected_total:
+                raise ValueError(
+                    f"total_movies ({resolved_total}) must equal players ({len(self.player_order)}) * movies_per_player ({movies_per_player})"
                 )
-            except ValueError as exc:
-                raise AuctionError("INSUFFICIENT_MOVIES", str(exc)) from exc
+            self.total_movies = resolved_total
+
+            if selected_movies is not None:
+                if len(selected_movies) != resolved_total:
+                    raise ValueError(f"Expected {resolved_total} selected movies")
+                ids = [m.canonical_id for m in selected_movies]
+                if len(set(ids)) != len(ids):
+                    raise ValueError("Selected movies must be unique by canonical_id")
+                self._movies = list(selected_movies)
+                self.pool_size = len(selected_movies)
+            else:
+                try:
+                    self._movies, self.pool_size = select_auction_movies_from_heroes(
+                        catalogue,
+                        dedup_heroes,
+                        count=resolved_total,
+                        rng=self._rng,
+                    )
+                except ValueError as exc:
+                    raise AuctionError("INSUFFICIENT_MOVIES", str(exc)) from exc
 
         self.phase: GamePhase = "waiting"
         self.round_index: int = 0
@@ -284,8 +311,12 @@ class AuctionEngine:
         self.turn_seq: int = 0
         self.turn_deadline_monotonic: Optional[float] = None
         self.turn_deadline_epoch_ms: Optional[int] = None
+        self.is_paused: bool = False
+        self.paused_remaining_ms: Optional[int] = None
+        self.paused_by_name: Optional[str] = None
         self.last_round_result: Optional[RoundSummary] = None
         self.completed_rounds: list[RoundSummary] = []
+        self.unsold_movies: list[RoundSummary] = []
         self.history: list[AuctionEvent] = []
         self._event_counter: int = 0
         self._seen_bid_ids: set[str] = set()
@@ -295,8 +326,15 @@ class AuctionEngine:
     # ------------------------------------------------------------------
 
     def _is_player_frozen(self, slot: PlayerSlot) -> bool:
-        """In 3–20 player mode, players with 0 pts before 5 movies are permanently frozen."""
-        if not self.is_open_bidding:
+        """In classic 3–20 player mode, players with 0 pts before 5 movies are permanently frozen."""
+        if self.auction_mode == "open_auction" or not self.is_open_bidding:
+            return False
+        rec = self.players[slot]
+        return len(rec.movies) < self.movies_per_player and rec.budget < self.opening_bid
+
+    def _is_player_eliminated_open_auction(self, slot: PlayerSlot) -> bool:
+        """In Open Auction Mode, players with 0 pts before 5 movies are permanently eliminated."""
+        if self.auction_mode != "open_auction":
             return False
         rec = self.players[slot]
         return len(rec.movies) < self.movies_per_player and rec.budget < self.opening_bid
@@ -315,6 +353,7 @@ class AuctionEngine:
             if len(self.players[slot].movies) < self.movies_per_player
             and slot not in self.passed_this_round
             and not self._is_player_frozen(slot)
+            and not self._is_player_eliminated_open_auction(slot)
         ]
 
     def _next_clockwise(
@@ -339,10 +378,18 @@ class AuctionEngine:
         *,
         forced_side: Optional[CoinSide] = None,
         begin_immediately: bool = False,
-    ) -> CoinTossState:
-        """Flip a coin (2 players) or randomly draw the opening bidder (3–20 players)."""
+    ) -> Optional[CoinTossState]:
+        """Flip a coin (2p classic), random draw (3–20p classic), or skip straight to open bidding (open_auction)."""
         if self.phase != "waiting":
             raise AuctionError("INVALID_PHASE", f"Cannot toss coin in phase '{self.phase}'")
+
+        if self.auction_mode == "open_auction":
+            self.coin_toss = None
+            self.first_movie_starter = None
+            self.starting_player_id = None
+            self.round_index = 0
+            self._start_open_auction_round()
+            return None
 
         if len(self.player_order) == 2:
             result: CoinSide = (
@@ -415,6 +462,59 @@ class AuctionEngine:
         self.turn_deadline_monotonic = None
         self.turn_deadline_epoch_ms = None
 
+    def pause_auction(
+        self,
+        *,
+        actor_name: str = "Host",
+        now_monotonic: Optional[float] = None,
+    ) -> AuctionPublicState:
+        """Pause bidding and freeze the remaining countdown milliseconds."""
+        if self.phase != "bidding":
+            raise AuctionError("INVALID_PHASE", "Can only pause during active bidding.")
+        if self.is_paused:
+            raise AuctionError("ALREADY_PAUSED", "Auction is already paused.")
+        mono = now_monotonic if now_monotonic is not None else time.monotonic()
+        if self.turn_deadline_monotonic is not None:
+            remaining_ms = max(0, int((self.turn_deadline_monotonic - mono) * 1000))
+        else:
+            remaining_ms = int(self.turn_duration_seconds * 1000)
+        self.is_paused = True
+        self.paused_remaining_ms = remaining_ms
+        self.paused_by_name = actor_name
+        self.turn_seq += 1
+        self._clear_turn_timer()
+        self._record_event(
+            "auction_paused",
+            f"Auction paused by {actor_name}.",
+            round_number=self.round_index + 1,
+        )
+        return self.to_public_state()
+
+    def resume_auction(
+        self,
+        *,
+        now_monotonic: Optional[float] = None,
+    ) -> AuctionPublicState:
+        """Resume bidding with the preserved remaining countdown (at least 1s grace)."""
+        if self.phase != "bidding":
+            raise AuctionError("INVALID_PHASE", "Can only resume during active bidding.")
+        if not self.is_paused:
+            raise AuctionError("NOT_PAUSED", "Auction is not paused.")
+        mono = now_monotonic if now_monotonic is not None else time.monotonic()
+        remaining_s = max(1.0, (self.paused_remaining_ms or 0) / 1000.0)
+        self.is_paused = False
+        self.paused_remaining_ms = None
+        self.paused_by_name = None
+        self.turn_seq += 1
+        self.turn_deadline_monotonic = mono + remaining_s
+        self.turn_deadline_epoch_ms = _now_epoch_ms() + int(remaining_s * 1000)
+        self._record_event(
+            "auction_resumed",
+            "Auction resumed.",
+            round_number=self.round_index + 1,
+        )
+        return self.to_public_state()
+
     def _award_movie(
         self,
         *,
@@ -456,8 +556,105 @@ class AuctionEngine:
         self.last_round_result = summary
         return summary
 
+    def _check_open_auction_completion(self) -> bool:
+        """Open Auction Mode ends only when movies are exhausted, all are full, or 0 are eligible."""
+        if self.round_index >= self.total_movies:
+            self._finish_game()
+            return True
+        non_full = self._non_full_players()
+        if not non_full:
+            self._finish_game()
+            return True
+        eligible = [
+            slot for slot in non_full if self.players[slot].budget >= self.opening_bid
+        ]
+        if not eligible:
+            self._finish_game()
+            return True
+        return False
+
+    def _start_open_auction_round(self, *, now_monotonic: Optional[float] = None) -> None:
+        """Start an Open Auction Mode round with NO starting bidder and NO forced opening bid."""
+        if self._check_open_auction_completion():
+            return
+
+        movie = self._movies[self.round_index]
+        rn = self.round_index + 1
+        self.passed_this_round = set()
+        self.phase = "bidding"
+        self.solo_offer_active = False
+        self.starting_player_id = None
+        self.leading_player_id = None
+        self.current_turn_player_id = None
+        self.current_bid = 0
+        self.opening_uncontested = False
+        self.turn_seq += 1
+        self._set_turn_timer(now_monotonic=now_monotonic)
+
+        year_label = f" ({movie.release_year})" if movie.release_year is not None else ""
+        self._record_event(
+            "round_started",
+            f"Round {rn}: {movie.title}{year_label} open for bidding (min {self.opening_bid} pt).",
+            round_number=rn,
+            movie_title=movie.title,
+        )
+
+    def _resolve_unsold_round(
+        self,
+        *,
+        reason: Literal["unsold_no_bids", "unsold_all_passed"],
+        now_monotonic: Optional[float] = None,
+        auto_advance: bool = True,
+    ) -> RoundSummary:
+        """Mark the current movie UNSOLD without deducting points or assigning ownership."""
+        movie = self._movies[self.round_index]
+        rn = self.round_index + 1
+        summary = RoundSummary(
+            round_number=rn,
+            movie=movie,
+            winner_id=None,
+            winner_name=None,
+            final_price=0,
+            is_free=False,
+            is_unsold=True,
+            allocation_reason=reason,
+        )
+        self.completed_rounds.append(summary)
+        self.unsold_movies.append(summary)
+        self.last_round_result = summary
+        msg = (
+            f"Round {rn}: {movie.title} went UNSOLD (no bids)."
+            if reason == "unsold_no_bids"
+            else f"Round {rn}: {movie.title} went UNSOLD (all eligible players passed)."
+        )
+        self._record_event(
+            "movie_unsold",
+            msg,
+            round_number=rn,
+            movie_title=movie.title,
+        )
+
+        self.round_index += 1
+        self.turn_seq += 1
+        self.passed_this_round = set()
+        self._clear_turn_timer()
+        self.current_turn_player_id = None
+        self.leading_player_id = None
+        self.current_bid = 0
+
+        if auto_advance:
+            self._start_open_auction_round(now_monotonic=now_monotonic)
+        else:
+            if self.round_index >= self.total_movies or self._would_complete_via_auto():
+                self._start_open_auction_round(now_monotonic=now_monotonic)
+            else:
+                self.phase = "round_transition"
+        return summary
+
     def _check_auto_allocations(self) -> bool:
-        """Branch automatic allocation strictly by player count (2p vs 3–20p)."""
+        """Branch automatic allocation strictly by auction_mode and player count."""
+        if self.auction_mode == "open_auction":
+            return self._check_open_auction_completion()
         if self.round_index >= self.total_movies:
             self._finish_game()
             return True
@@ -576,6 +773,9 @@ class AuctionEngine:
         return False
 
     def _start_current_round(self, *, now_monotonic: Optional[float] = None) -> None:
+        if self.auction_mode == "open_auction":
+            self._start_open_auction_round(now_monotonic=now_monotonic)
+            return
         while True:
             if self._check_auto_allocations():
                 return
@@ -683,10 +883,12 @@ class AuctionEngine:
             return
 
     def _finish_game(self) -> None:
-        is_two_player = len(self.player_order) == 2
+        is_two_player_classic = (
+            self.auction_mode == "classic" and len(self.player_order) == 2
+        )
         for slot in self.player_order:
             rec = self.players[slot]
-            if is_two_player:
+            if is_two_player_classic:
                 if len(rec.movies) != self.movies_per_player:
                     raise AssertionError(
                         f"Invariant violated for {slot}: expected {self.movies_per_player} movies, got {len(rec.movies)}"
@@ -701,6 +903,9 @@ class AuctionEngine:
         self.leading_player_id = None
         self.current_bid = 0
         self.solo_offer_active = False
+        self.is_paused = False
+        self.paused_remaining_ms = None
+        self.paused_by_name = None
         self.passed_this_round = set()
         self.turn_seq += 1
         self._clear_turn_timer()
@@ -720,6 +925,8 @@ class AuctionEngine:
     ) -> None:
         if self.phase != "bidding":
             raise AuctionError("NOT_BIDDING", f"Auction is not accepting bids (phase: {self.phase})")
+        if self.is_paused:
+            raise AuctionError("AUCTION_PAUSED", "Auction is currently paused.")
         if round_number is not None and round_number != self.round_index + 1:
             raise AuctionError("STALE_ROUND", "This action is for a previous round")
 
@@ -728,6 +935,11 @@ class AuctionEngine:
                 raise AuctionError("INVALID_PLAYER", "Unknown player.")
             if len(self.players[player_id].movies) >= self.movies_per_player:
                 raise AuctionError("PLAYER_FULL", "You have already acquired 5 movies.")
+            if self._is_player_eliminated_open_auction(player_id):
+                raise AuctionError(
+                    "PLAYER_ELIMINATED",
+                    "Your budget reached 0 before collecting 5 movies; you are eliminated from bidding.",
+                )
             if self._is_player_frozen(player_id):
                 raise AuctionError(
                     "PLAYER_FROZEN",
@@ -735,7 +947,7 @@ class AuctionEngine:
                 )
             if player_id in self.passed_this_round:
                 raise AuctionError("ALREADY_PASSED", "You have already passed on this movie.")
-            if player_id == self.leading_player_id:
+            if self.leading_player_id is not None and player_id == self.leading_player_id:
                 raise AuctionError(
                     "ALREADY_LEADING",
                     "You are currently the highest bidder.",
@@ -809,7 +1021,11 @@ class AuctionEngine:
         if len(player.movies) >= self.movies_per_player:
             raise AuctionError("PLAYER_FULL", "You have already acquired 5 movies")
 
-        min_allowed = self.current_bid + self.min_bid_increment
+        min_allowed = (
+            self.opening_bid
+            if (self.auction_mode == "open_auction" and self.leading_player_id is None)
+            else self.current_bid + self.min_bid_increment
+        )
         if amount < min_allowed:
             raise AuctionError(
                 "BID_TOO_LOW",
@@ -937,8 +1153,12 @@ class AuctionEngine:
         now_monotonic: Optional[float] = None,
         auto_advance: bool = True,
     ) -> RoundSummary:
-        """Eligible solo player chooses TAKE: pays 1 pt for the current movie (2-player only)."""
-        if len(self.player_order) != 2 or not self.solo_offer_active:
+        """Eligible solo player chooses TAKE: pays 1 pt for the current movie (2-player classic only)."""
+        if (
+            self.auction_mode != "classic"
+            or len(self.player_order) != 2
+            or not self.solo_offer_active
+        ):
             raise AuctionError("NOT_SOLO_OFFER", "Solo TAKE/PASS offer is not active.")
         self._validate_turn_preconditions(
             player_id=player_id,
@@ -1070,6 +1290,16 @@ class AuctionEngine:
             player_id=player_id,
             movie_title=movie.title,
         )
+        if self.auction_mode == "open_auction" and self.leading_player_id is None:
+            self.passed_this_round.add(player_id)
+            if not self._active_contenders():
+                return self._resolve_unsold_round(
+                    reason="unsold_all_passed",
+                    now_monotonic=now_monotonic,
+                    auto_advance=auto_advance,
+                )
+            self.turn_seq += 1
+            return None
         reason: RoundSummary.__annotations__["allocation_reason"] = (  # type: ignore[valid-type]
             "uncontested_opening" if self.opening_uncontested else "opponent_passed"
         )
@@ -1089,7 +1319,7 @@ class AuctionEngine:
         force: bool = False,
         auto_advance: bool = True,
     ) -> Optional[RoundSummary]:
-        if self.phase != "bidding":
+        if self.phase != "bidding" or self.is_paused:
             return None
         if round_number is not None and round_number != self.round_index + 1:
             return None
@@ -1106,6 +1336,33 @@ class AuctionEngine:
                 now_monotonic=mono,
                 auto_advance=auto_advance,
                 timed_out=True,
+            )
+
+        if self.auction_mode == "open_auction":
+            movie = self._movies[self.round_index]
+            rn = self.round_index + 1
+            if self.leading_player_id is None:
+                self._record_event(
+                    "timeout",
+                    "Time expired with no bids.",
+                    round_number=rn,
+                    movie_title=movie.title,
+                )
+                return self._resolve_unsold_round(
+                    reason="unsold_no_bids",
+                    now_monotonic=mono,
+                    auto_advance=auto_advance,
+                )
+            self._record_event(
+                "timeout",
+                "Going once, going twice — time expired.",
+                round_number=rn,
+                movie_title=movie.title,
+            )
+            return self._resolve_current_round(
+                reason="auction_won",
+                now_monotonic=mono,
+                auto_advance=auto_advance,
             )
 
         timed_out_player = self.current_turn_player_id
@@ -1197,6 +1454,13 @@ class AuctionEngine:
         return summary
 
     def _would_complete_via_auto(self) -> bool:
+        if self.auction_mode == "open_auction":
+            eligible = [
+                slot
+                for slot in self._non_full_players()
+                if self.players[slot].budget >= self.opening_bid
+            ]
+            return len(eligible) == 0
         non_full = self._non_full_players()
         if len(non_full) <= 1:
             return True
@@ -1222,6 +1486,8 @@ class AuctionEngine:
         player = self.players[player_id]
         if len(player.movies) >= self.movies_per_player:
             return False
+        if self.auction_mode == "open_auction" and self.leading_player_id is None:
+            return player.budget >= self.opening_bid
         return player.budget >= self.current_bid + self.min_bid_increment
 
     def to_public_state(self) -> AuctionPublicState:
@@ -1239,6 +1505,7 @@ class AuctionEngine:
                 empty_slots=self.movies_per_player - len(rec.movies),
                 is_full=len(rec.movies) >= self.movies_per_player,
                 is_frozen=self._is_player_frozen(slot),
+                is_eliminated=self._is_player_eliminated_open_auction(slot),
                 passed_this_round=(slot in self.passed_this_round),
                 is_host=rec.is_host,
                 connected=rec.connected,
@@ -1254,6 +1521,7 @@ class AuctionEngine:
         min_next_bid = (
             self.opening_bid
             if self.solo_offer_active
+            or (self.auction_mode == "open_auction" and self.leading_player_id is None)
             else (
                 self.current_bid + self.min_bid_increment
                 if self.phase == "bidding"
@@ -1286,6 +1554,7 @@ class AuctionEngine:
         return AuctionPublicState(
             game_id=self.game_id,
             mode=self.mode,
+            auction_mode=self.auction_mode,
             room_code=self.room_code,
             hero_mode=self.hero_mode,
             selected_hero_ids=list(self.selected_hero_ids),
@@ -1299,7 +1568,14 @@ class AuctionEngine:
             min_bid_increment=self.min_bid_increment,
             turn_duration_seconds=self.turn_duration_seconds,
             turn_seq=self.turn_seq,
-            turn_deadline_epoch_ms=self.turn_deadline_epoch_ms if self.phase == "bidding" else None,
+            turn_deadline_epoch_ms=(
+                self.turn_deadline_epoch_ms
+                if self.phase == "bidding" and not self.is_paused
+                else None
+            ),
+            is_paused=self.is_paused,
+            paused_remaining_ms=self.paused_remaining_ms if self.is_paused else None,
+            paused_by_name=self.paused_by_name if self.is_paused else None,
             server_now_epoch_ms=_now_epoch_ms(),
             player_order=list(self.player_order),
             players=players_public,
@@ -1317,6 +1593,7 @@ class AuctionEngine:
             last_round_result=self.last_round_result,
             history=self.history[-40:],
             completed_rounds=list(self.completed_rounds),
+            unsold_movies=list(self.unsold_movies),
             pool_size=self.pool_size,
             unique_movies_selected=len(self._movies),
             results_available=self.phase == "completed",
@@ -1435,12 +1712,14 @@ class AuctionEngine:
         return GameResults(
             game_id=self.game_id,
             mode=self.mode,
+            auction_mode=self.auction_mode,
             room_code=self.room_code,
             hero_mode=self.hero_mode,
             selected_hero_names=list(self.selected_hero_names),
             max_possible_score=self.movies_per_player * 100,
             standings=standings,
             players=player_results,
+            unsold_movies=list(self.unsold_movies),
             winner_id=winner_id,
             winner_ids=winner_ids,
             winner_name=winner_name,

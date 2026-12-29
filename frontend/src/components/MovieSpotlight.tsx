@@ -16,107 +16,156 @@ export function MovieSpotlight({ state, remainingSeconds }: MovieSpotlightProps)
   const turnPlayer = state.current_turn_player_id
     ? state.players[state.current_turn_player_id]
     : null;
-  const isOpen = Boolean(state.open_bidding);
+  const isOpenAuction = state.auction_mode === "open_auction";
+  const isOpen = Boolean(state.open_bidding) || isOpenAuction;
   const isTwoPlayer = state.player_order ? state.player_order.length === 2 : true;
-  const isSoloOffer = Boolean(state.solo_offer_active) && isTwoPlayer;
+  const isSoloOffer = !isOpenAuction && Boolean(state.solo_offer_active) && isTwoPlayer;
+  const hasBidYet = !isOpenAuction || state.leading_player_id !== null;
 
   const isTransition = state.phase === "round_transition" && state.last_round_result;
   const lastResult = state.last_round_result;
 
+  const statusBadge = isSoloOffer
+    ? "Take or Pass"
+    : isOpenAuction
+      ? "Open Auction"
+      : isOpen
+        ? "Open Bidding"
+        : "Sequential";
+
   return (
-    <section className="card-elevated overflow-hidden rounded-3xl">
-      {/* Smoked charcoal & burgundy cinema marquee header */}
-      <div className="cinema-stage-bg px-4 py-5 text-white sm:px-7 sm:py-7">
+    <section className="cinema-stage-bg overflow-hidden rounded-2xl sm:rounded-3xl">
+      {/* Movie spotlight focal header */}
+      <div className="px-4 py-5 sm:px-7 sm:py-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#ECEFF4]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-200 backdrop-blur-sm sm:text-[11px]">
-            <Gavel className="h-3 w-3 text-amber-300" />
-            Movie {state.round_number} of {state.total_rounds}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A24B]/30 bg-[#C9A24B]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#DFC072] sm:text-[11px]">
+            <Gavel className="h-3 w-3" />
+            {isOpenAuction
+              ? `Round ${state.round_number}`
+              : `Movie ${state.round_number} of ${state.total_rounds}`}
           </span>
 
           <div className="flex items-center gap-2">
-            {isSoloOffer && state.phase === "bidding" && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-200 ring-1 ring-emerald-300/35">
-                Take or Pass
+            {state.phase === "bidding" && (
+              <span
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                  isSoloOffer
+                    ? "border-emerald-500/35 bg-emerald-500/12 text-emerald-300"
+                    : "border-[#2F2F3B] bg-[#1C1C24] text-[#B4B2AC]"
+                }`}
+              >
+                {isOpen && !isSoloOffer && <Zap className="h-3 w-3 text-[#C9A24B]" />}
+                {statusBadge}
               </span>
             )}
-            {isOpen && !isSoloOffer && state.phase === "bidding" && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-amber-200 ring-1 ring-amber-300/40">
-                <Zap className="h-3 w-3" />
-                Open Bid
-              </span>
-            )}
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/25 px-2.5 py-1 font-mono text-[10px] font-medium text-white/75">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#2A2A34] bg-[#111115]/80 px-2.5 py-1 font-mono text-[10px] font-medium text-[#7F7E79]">
               <Lock className="h-3 w-3" />
               Sealed
             </span>
           </div>
         </div>
 
-        <div className="mt-5 text-center sm:mt-6">
+        <div
+          key={movie?.canonical_id ?? "preparing"}
+          className="animate-stage-enter mt-6 text-center sm:mt-8"
+        >
           {movie ? (
             <>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300 sm:text-xs">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A24B] sm:text-xs">
                 {movie.hero_names.join(" · ")}
               </p>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F4F3EF] sm:text-4xl">
                 {movie.title}
               </h2>
               {movie.release_year !== null && (
-                <p className="mt-1 font-mono text-xs font-medium text-white/60 sm:text-sm">
+                <p className="mt-1.5 font-mono text-xs font-medium text-[#7F7E79] sm:text-sm">
                   {movie.release_year}
                 </p>
               )}
             </>
           ) : (
-            <h2 className="text-xl font-bold text-white/70">Preparing next movie…</h2>
+            <h2 className="text-xl font-semibold text-[#7F7E79]">Preparing next movie…</h2>
           )}
         </div>
       </div>
 
-      {/* Crisp white bid & timer body */}
-      <div className="bg-[#ECEFF4] p-4 sm:p-6">
+      {/* Bid & countdown strip */}
+      <div className="border-t border-[#24242E] bg-[#15151B] p-4 sm:p-6">
         {isTransition && lastResult ? (
-          <div className="animate-pop-in flex flex-col items-center justify-center rounded-2xl border border-emerald-300/70 bg-emerald-100/60 px-5 py-6 text-center">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-800">
-              {allocationReasonLabel(lastResult.allocation_reason)}
-            </p>
-            <p className="mt-1.5 text-xl font-extrabold text-zinc-900">
-              Sold to {lastResult.winner_name}
-            </p>
-            <p className="mt-1 font-mono text-sm font-bold text-emerald-900">
-              {lastResult.is_free ? "FREE" : formatPts(lastResult.final_price)}
-            </p>
-          </div>
+          lastResult.is_unsold ? (
+            <div className="animate-pop-in flex flex-col items-center justify-center rounded-xl border border-[#353542] bg-[#1B1B22] px-5 py-6 text-center">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9C9A94]">
+                {allocationReasonLabel(lastResult.allocation_reason)}
+              </p>
+              <p className="mt-1.5 text-xl font-bold tracking-wide text-[#F4F3EF]">
+                UNSOLD
+              </p>
+              <p className="mt-1 font-mono text-xs text-[#7F7E79]">
+                0 pts deducted · advancing to next round
+              </p>
+            </div>
+          ) : (
+            <div className="animate-pop-in flex flex-col items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-5 py-6 text-center">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-300">
+                {allocationReasonLabel(lastResult.allocation_reason)}
+              </p>
+              <p className="mt-1.5 text-xl font-bold text-[#F4F3EF]">
+                Sold to {lastResult.winner_name}
+              </p>
+              <p className="mt-1 font-mono text-sm font-bold text-emerald-300">
+                {lastResult.is_free ? "FREE" : formatPts(lastResult.final_price)}
+              </p>
+            </div>
+          )
         ) : (
-          <div className="flex items-center justify-between gap-4 sm:px-2">
+          <div className="flex items-center justify-between gap-4 sm:px-1">
             <div className="min-w-0 flex-1">
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-600 sm:text-[11px]">
-                {isSoloOffer ? "Solo Offer Price" : "Highest Bid"}
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7F7E79] sm:text-[11px]">
+                {isSoloOffer
+                  ? "Solo Offer Price"
+                  : hasBidYet
+                    ? "Current Highest Bid"
+                    : "Current Bid"}
               </p>
               <div
                 key={`${state.round_number}-${state.current_bid}`}
-                className="animate-pulse-bid mt-0.5 flex items-baseline gap-1.5"
+                className="animate-pulse-bid mt-1 flex items-baseline gap-1.5"
               >
-                <span className="font-mono text-4xl font-extrabold tracking-tight text-zinc-900 tabular-nums sm:text-5xl">
-                  {state.current_bid}
-                </span>
-                <span className="text-xs font-semibold text-zinc-500 sm:text-sm">
-                  {state.current_bid === 1 ? "pt" : "pts"}
-                </span>
+                {hasBidYet ? (
+                  <>
+                    <span className="font-mono text-4xl font-bold tracking-tight text-[#DFC072] tabular-nums sm:text-5xl">
+                      {state.current_bid}
+                    </span>
+                    <span className="text-xs font-medium text-[#9C9A94] sm:text-sm">
+                      {state.current_bid === 1 ? "pt" : "pts"}
+                    </span>
+                  </>
+                ) : (
+                  <span className="font-mono text-2xl font-bold tracking-tight text-[#9C9A94] sm:text-3xl">
+                    No bids yet
+                  </span>
+                )}
               </div>
-              <p className="mt-1.5 truncate text-xs text-zinc-600 sm:text-sm">
+              <p className="mt-1.5 truncate text-xs text-[#9C9A94] sm:text-sm">
                 {isSoloOffer ? (
                   <>
-                    Offer for:{" "}
-                    <span className="font-bold text-emerald-800">
+                    Offer for{" "}
+                    <span className="font-semibold text-emerald-400">
                       {turnPlayer ? turnPlayer.name : "—"}
+                    </span>
+                  </>
+                ) : hasBidYet ? (
+                  <>
+                    Leading:{" "}
+                    <span className="font-semibold text-[#F4F3EF]">
+                      {leadingPlayer ? leadingPlayer.name : "—"}
                     </span>
                   </>
                 ) : (
                   <>
-                    Leading:{" "}
-                    <span className="font-bold text-rose-800">
-                      {leadingPlayer ? leadingPlayer.name : "—"}
+                    Minimum opening bid:{" "}
+                    <span className="font-semibold text-[#DFC072]">
+                      {state.min_next_bid} pt
                     </span>
                   </>
                 )}
@@ -126,50 +175,54 @@ export function MovieSpotlight({ state, remainingSeconds }: MovieSpotlightProps)
             <CountdownRing
               remainingSeconds={remainingSeconds}
               totalSeconds={state.turn_duration_seconds}
-              active={state.phase === "bidding"}
+              active={state.phase === "bidding" && !state.is_paused}
             />
           </div>
         )}
 
-        {/* Turn / Open Bidding status strip */}
+        {/* Auction status strip */}
         {state.phase === "bidding" && (
-          <div
-            className={`mt-4 flex items-center justify-center gap-2 rounded-xl border px-3.5 py-2 text-center text-xs font-semibold sm:text-sm ${
-              isOpen
-                ? "border-rose-300/70 bg-rose-100/50 text-rose-950"
-                : turnPlayer?.player_id === "player_1"
-                  ? "border-emerald-300/70 bg-emerald-100/60 text-emerald-900"
-                  : "border-rose-300/70 bg-rose-100/50 text-rose-900"
-            }`}
-          >
+          <div className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-[#26262F] bg-[#111115] px-3.5 py-2.5 text-center text-xs font-medium text-[#B4B2AC] sm:text-sm">
             <span
               className={`h-2 w-2 shrink-0 rounded-full ${
-                isOpen
-                  ? "bg-rose-800"
-                  : turnPlayer?.player_id === "player_1"
-                    ? "bg-emerald-700"
-                    : "bg-rose-800"
+                !state.is_paused ? "animate-status-pulse " : ""
+              }${
+                isOpenAuction && !hasBidYet
+                  ? "bg-[#C9A24B]"
+                  : state.is_paused
+                    ? "bg-[#7F7E79]"
+                    : "bg-emerald-400"
               }`}
             />
             <span className="truncate">
-              {isSoloOffer && turnPlayer
-                ? `Only ${turnPlayer.name} has points — TAKE (1 pt) or PASS (give FREE)`
-                : isOpen
-                  ? `Anyone can bid ≥ ${state.min_next_bid} pts — final in ${Math.ceil(Math.max(0, remainingSeconds))}s`
-                  : turnPlayer
-                    ? `${turnPlayer.name}’s turn (min ${state.min_next_bid} pts)`
-                    : "Waiting for next bid…"}
+              {state.is_paused
+                ? `Paused${state.paused_by_name ? ` by ${state.paused_by_name}` : ""} · ${Math.ceil(Math.max(0, remainingSeconds))}s remaining`
+                : isSoloOffer && turnPlayer
+                  ? `Only ${turnPlayer.name} has points — TAKE (1 pt) or PASS (give FREE)`
+                  : isOpenAuction && !hasBidYet
+                    ? `Waiting for first bid — any eligible player can bid ≥ ${state.min_next_bid} pt`
+                    : isOpen
+                      ? `Open bidding · min ${state.min_next_bid} pts · ${Math.ceil(Math.max(0, remainingSeconds))}s left`
+                      : turnPlayer
+                        ? `${turnPlayer.name}’s turn · min ${state.min_next_bid} pts`
+                        : "Waiting for next bid…"}
             </span>
           </div>
         )}
 
         {state.phase === "bidding" && state.last_round_result && (
-          <p className="mt-2.5 truncate text-center font-mono text-[11px] text-zinc-500">
+          <p className="mt-2.5 truncate text-center font-mono text-[11px] text-[#7F7E79]">
             Prev: {state.last_round_result.movie.title} →{" "}
-            <span className="font-semibold text-zinc-600">
-              {state.last_round_result.winner_name}
-            </span>{" "}
-            ({state.last_round_result.is_free ? "FREE" : formatPts(state.last_round_result.final_price)})
+            {state.last_round_result.is_unsold ? (
+              <span className="font-semibold text-[#B4B2AC]">UNSOLD</span>
+            ) : (
+              <>
+                <span className="font-semibold text-[#D6D4CE]">
+                  {state.last_round_result.winner_name}
+                </span>{" "}
+                ({state.last_round_result.is_free ? "FREE" : formatPts(state.last_round_result.final_price)})
+              </>
+            )}
           </p>
         )}
       </div>

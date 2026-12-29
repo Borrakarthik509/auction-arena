@@ -90,6 +90,23 @@ async def room_websocket(
                     await rm.set_ready(room, player_id, bool(raw.get("ready", True)))
                 elif msg_type == "start_game":
                     await rm.host_start_game(room, player_id)
+                elif msg_type == "pause_game":
+                    await rm.pause_game(room, player_id)
+                elif msg_type == "resume_game":
+                    await rm.resume_game(room, player_id)
+                elif msg_type == "kick_player":
+                    target_id = raw.get("player_id")
+                    await rm.remove_player(
+                        room,
+                        player_id,
+                        str(target_id) if target_id is not None else None,
+                    )
+                elif msg_type == "return_to_lobby":
+                    await rm.return_to_lobby(room, player_id)
+                elif msg_type == "leave_room":
+                    await rm.leave_room(room, player_id)
+                    await websocket.close(code=1000, reason="LEFT")
+                    return
                 elif msg_type == "update_profile":
                     raw_heroes = raw.get("selected_hero_ids")
                     await rm.update_lobby_profile(
@@ -99,6 +116,7 @@ async def room_websocket(
                         hero_mode=raw.get("hero_mode"),
                         hero_id=raw.get("hero_id"),
                         selected_hero_ids=raw_heroes if isinstance(raw_heroes, list) else None,
+                        auction_mode=raw.get("auction_mode"),
                     )
                 elif msg_type == "bid":
                     amount = raw.get("amount")

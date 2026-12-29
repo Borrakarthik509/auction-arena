@@ -1,6 +1,8 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { BiddingControls } from "../components/BiddingControls";
+import { Header } from "../components/Header";
+import { RulesModal } from "../components/RulesModal";
 import { AuctionRoomPage } from "../pages/AuctionRoomPage";
 import { OnlineLobbyPage } from "../pages/OnlineLobbyPage";
 import { ResultsPage } from "../pages/ResultsPage";
@@ -98,7 +100,7 @@ const baseState: AuctionPublicState = {
 };
 
 describe("Telugu Movie Auction UI", () => {
-  it("renders welcome screen with required navigation options", () => {
+  it("renders welcome screen with two primary categories: Local Play and Multiplayer", () => {
     render(
       <WelcomePage
         heroes={[
@@ -113,10 +115,53 @@ describe("Telugu Movie Auction UI", () => {
     expect(
       screen.getByRole("heading", { name: /Telugu Movie Auction/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Start Game")).toBeInTheDocument();
-    expect(screen.getByText("Local Multiplayer")).toBeInTheDocument();
-    expect(screen.getByText("Online Multiplayer")).toBeInTheDocument();
+    expect(screen.getByText("Enter Multiplayer")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Local Play" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Multiplayer" })).toBeInTheDocument();
     expect(screen.getByText("Game Rules")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /Open Auction/i })).not.toBeInTheDocument();
+  });
+
+  it("offers Classic Auction and Open Auction inside Multiplayer room creation", () => {
+    const onCreateRoom = vi.fn();
+    render(
+      <OnlineLobbyPage
+        heroes={[
+          { id: "prabhas", name: "Prabhas", movie_count: 20 },
+          { id: "mahesh-babu", name: "Mahesh Babu", movie_count: 20 },
+        ]}
+        loading={false}
+        error={null}
+        roomState={null}
+        myPlayerId={null}
+        onBack={vi.fn()}
+        onCreateRoom={onCreateRoom}
+        onJoinRoom={vi.fn()}
+        onToggleReady={vi.fn()}
+        onUpdateConfig={vi.fn()}
+        onStartGame={vi.fn()}
+        onLeaveRoom={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText("Classic Auction")).toBeInTheDocument();
+    expect(screen.getByText("Open Auction")).toBeInTheDocument();
+    expect(
+      screen.getByText("Bid freely. No assigned starter. Unsold movies are allowed."),
+    ).toBeInTheDocument();
+
+    fireEvent.change(screen.getByPlaceholderText("Enter your name"), {
+      target: { value: "Karthik" },
+    });
+    fireEvent.click(screen.getByText("Open Auction"));
+    const createButtons = screen.getAllByRole("button", { name: /^Create Room$/i });
+    fireEvent.click(createButtons[createButtons.length - 1]);
+    expect(onCreateRoom).toHaveBeenCalledWith(
+      expect.objectContaining({
+        player_name: "Karthik",
+        auction_mode: "open_auction",
+      }),
+    );
   });
 
   it("supports minus/plus stepper and enforces remaining budget", () => {
@@ -142,10 +187,10 @@ describe("Telugu Movie Auction UI", () => {
     expect(decrease).toBeDisabled();
     expect(increase).toBeDisabled();
 
-    // Entering above remaining budget shows inline validation error
+    // Entering above remaining purse shows inline validation error
     fireEvent.change(input, { target: { value: "6" } });
     fireEvent.submit(input.closest("form")!);
-    expect(screen.getByRole("alert")).toHaveTextContent(/budget/i);
+    expect(screen.getByRole("alert")).toHaveTextContent(/purse/i);
     expect(onBid).not.toHaveBeenCalled();
 
     // Entering valid value and submitting sends bid
@@ -527,7 +572,7 @@ describe("Telugu Movie Auction UI", () => {
     };
 
     render(<ResultsPage results={mpResults} onReplay={vi.fn()} onHome={vi.fn()} />);
-    expect(screen.getByText("Movies")).toBeInTheDocument();
+    expect(screen.getByRole("columnheader", { name: "Movies" })).toBeInTheDocument();
     expect(screen.getByText("Frozen (1/5)")).toBeInTheDocument();
     expect(screen.getByText("Frozen (0/5)")).toBeInTheDocument();
     expect(screen.getByText(/No movies acquired/i)).toBeInTheDocument();
@@ -596,6 +641,325 @@ describe("Telugu Movie Auction UI", () => {
       hero_mode: "single",
       selected_hero_ids: ["mahesh-babu"],
     });
+  });
+
+  it("keeps home screen focused on Online and Local options and documents Open Auction in rules", () => {
+    render(
+      <WelcomePage
+        heroes={[{ id: "prabhas", name: "Prabhas", movie_count: 20 }]}
+        onStartLocal={vi.fn()}
+        onStartOnline={vi.fn()}
+        onOpenRules={vi.fn()}
+      />,
+    );
+    expect(screen.queryByText("Open Auction Mode")).not.toBeInTheDocument();
+
+    render(<RulesModal open onClose={vi.fn()} />);
+    expect(screen.getByText(/no designated starting bidder/i)).toBeInTheDocument();
+    expect(screen.getByText("UNSOLD")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /Open Auction/i })).not.toBeInTheDocument();
+  });
+
+  it("renders Open Auction Mode auction room with no starter, unsold list, and full vs eliminated badges", () => {
+    const oaState: AuctionPublicState = {
+      ...baseState,
+      auction_mode: "open_auction",
+      open_bidding: true,
+      coin_toss: null,
+      starting_player_id: null,
+      leading_player_id: null,
+      current_turn_player_id: null,
+      current_bid: 0,
+      min_next_bid: 1,
+      player_order: ["player_1", "player_2", "player_3"],
+      unsold_movies: [
+        {
+          round_number: 1,
+          movie: {
+            canonical_id: "eeswar-2002",
+            title: "Eeswar",
+            release_year: 2002,
+            hero_ids: ["prabhas"],
+            hero_names: ["Prabhas"],
+          },
+          winner_id: null,
+          winner_name: null,
+          final_price: 0,
+          is_free: false,
+          is_unsold: true,
+          allocation_reason: "unsold_no_bids",
+        },
+      ],
+      players: {
+        player_1: {
+          ...baseState.players.player_1,
+          movies_count: 5,
+          empty_slots: 0,
+          is_full: true,
+          is_eliminated: false,
+          budget: 12,
+        },
+        player_2: {
+          ...baseState.players.player_2,
+          movies_count: 1,
+          empty_slots: 4,
+          is_full: false,
+          is_eliminated: true,
+          budget: 0,
+        },
+        player_3: {
+          player_id: "player_3",
+          name: "Sai",
+          hero_id: "prabhas",
+          hero_name: "Prabhas",
+          budget: 19,
+          movies: [],
+          movies_count: 0,
+          empty_slots: 5,
+          is_full: false,
+          is_eliminated: false,
+          connected: true,
+          ready: true,
+        },
+      },
+    };
+    const onBid = vi.fn();
+    render(
+      <>
+        <Header
+          roundNumber={3}
+          totalRounds={20}
+          mode="online"
+          auctionMode="open_auction"
+          onOpenRules={vi.fn()}
+        />
+        <AuctionRoomPage
+          state={oaState}
+          myPlayerId="player_3"
+          serverClockOffsetMs={0}
+          busy={false}
+          errorMessage={null}
+          onBid={onBid}
+          onPass={vi.fn()}
+        />
+      </>,
+    );
+    expect(screen.queryByText("Open Auction Mode")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Bid freely. No forced purchases. Unsold movies are allowed."),
+    ).not.toBeInTheDocument();
+    expect(screen.getAllByText("Round 3").length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText(/\/ 20/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Movie 3 of/i)).not.toBeInTheDocument();
+    expect(screen.getByText("No bids yet")).toBeInTheDocument();
+    expect(screen.getAllByText(/Waiting for first bid/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText("Complete")).toBeInTheDocument();
+    expect(screen.getByText("Eliminated")).toBeInTheDocument();
+    expect(screen.getByText("Eligible")).toBeInTheDocument();
+    expect(screen.getByText("Eeswar")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Bid 1 pt$/i }));
+    expect(onBid).toHaveBeenCalledWith(1, "player_3");
+  });
+
+  it("renders unsold movies and incomplete collections in Open Auction Mode results", () => {
+    const oaResults: GameResults = {
+      game_id: "g-oa-1",
+      mode: "online",
+      auction_mode: "open_auction",
+      room_code: "OPEN99",
+      max_possible_score: 500,
+      standings: ["player_1", "player_2"],
+      winner_id: "player_1",
+      winner_ids: ["player_1"],
+      winner_name: "Ravi",
+      is_draw: false,
+      tie_break_reason: "score",
+      summary_text: "Ravi wins with 80 points!",
+      unsold_movies: [
+        {
+          round_number: 2,
+          movie: {
+            canonical_id: "munna-2007",
+            title: "Munna",
+            release_year: 2007,
+            hero_ids: ["prabhas"],
+            hero_names: ["Prabhas"],
+          },
+          winner_id: null,
+          winner_name: null,
+          final_price: 0,
+          is_free: false,
+          is_unsold: true,
+          allocation_reason: "unsold_no_bids",
+        },
+      ],
+      players: {
+        player_1: {
+          player_id: "player_1",
+          name: "Ravi",
+          hero_id: "prabhas",
+          hero_name: "Prabhas",
+          rank: 1,
+          total_score: 80,
+          total_spent: 4,
+          remaining_budget: 21,
+          free_movies_count: 0,
+          movies: [
+            {
+              canonical_id: "varsham-2004",
+              title: "Varsham",
+              release_year: 2004,
+              hero_ids: ["prabhas"],
+              hero_names: ["Prabhas"],
+              grade: "A",
+              score: 80,
+              acquisition_price: 4,
+              is_free: false,
+              allocation_reason: "auction_won",
+              round_number: 1,
+            },
+          ],
+        },
+        player_2: {
+          player_id: "player_2",
+          name: "Meera",
+          hero_id: "prabhas",
+          hero_name: "Prabhas",
+          rank: 2,
+          total_score: 0,
+          total_spent: 0,
+          remaining_budget: 0,
+          free_movies_count: 0,
+          movies: [],
+        },
+      },
+    };
+    render(<ResultsPage results={oaResults} onReplay={vi.fn()} onHome={vi.fn()} />);
+    expect(screen.getByText(/Multiplayer · Open Auction/i)).toBeInTheDocument();
+    expect(screen.getByText("Unsold Movies (1)")).toBeInTheDocument();
+    expect(screen.getByText("Munna")).toBeInTheDocument();
+    expect(screen.getByText("UNSOLD")).toBeInTheDocument();
+    expect(screen.getByText("Eliminated (0/5)")).toBeInTheDocument();
+  });
+
+  it("shows host-only remove button in lobby, pause/resume in arena, and host rematch controls on results", () => {
+    const lobbyState: AuctionPublicState = {
+      ...baseState,
+      mode: "online",
+      room_code: "KICK12",
+      phase: "waiting",
+      player_order: ["player_1", "player_2"],
+      players: {
+        player_1: { ...baseState.players.player_1, is_host: true, movies: [], movies_count: 0 },
+        player_2: { ...baseState.players.player_2, is_host: false, movies: [], movies_count: 0 },
+      },
+    };
+    const onKick = vi.fn();
+    render(
+      <OnlineLobbyPage
+        heroes={[{ id: "prabhas", name: "Prabhas", movie_count: 20 }]}
+        loading={false}
+        error={null}
+        roomState={lobbyState}
+        myPlayerId="player_1"
+        onBack={vi.fn()}
+        onCreateRoom={vi.fn()}
+        onJoinRoom={vi.fn()}
+        onToggleReady={vi.fn()}
+        onUpdateConfig={vi.fn()}
+        onStartGame={vi.fn()}
+        onKickPlayer={onKick}
+        onLeaveRoom={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: /Remove Meera/i }));
+    expect(onKick).toHaveBeenCalledWith("player_2");
+
+    // Pause / Resume state freezes controls and invokes callback
+    const pausedState: AuctionPublicState = {
+      ...baseState,
+      is_paused: true,
+      paused_remaining_ms: 14000,
+      paused_by_name: "Ravi",
+    };
+    const onTogglePause = vi.fn();
+    render(
+      <AuctionRoomPage
+        state={pausedState}
+        myPlayerId="player_2"
+        serverClockOffsetMs={0}
+        busy={false}
+        errorMessage={null}
+        canPause
+        onTogglePause={onTogglePause}
+        onBid={vi.fn()}
+        onPass={vi.fn()}
+      />,
+    );
+    expect(screen.getByText(/14s left/i)).toBeInTheDocument();
+    expect(screen.getByText(/waiting to resume/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Pass$/i })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: /Resume/i }));
+    expect(onTogglePause).toHaveBeenCalled();
+
+    // Results page host rematch & back to lobby actions
+    const onStartRematchNow = vi.fn();
+    const onReturnToLobby = vi.fn();
+    const resObj: GameResults = {
+      game_id: "g-rm-1",
+      mode: "online",
+      room_code: "KICK12",
+      max_possible_score: 500,
+      standings: ["player_1", "player_2"],
+      winner_id: "player_1",
+      winner_name: "Ravi",
+      is_draw: false,
+      tie_break_reason: "score",
+      summary_text: "Ravi wins!",
+      players: {
+        player_1: {
+          player_id: "player_1",
+          name: "Ravi",
+          hero_id: "prabhas",
+          hero_name: "Prabhas",
+          total_score: 80,
+          total_spent: 1,
+          remaining_budget: 24,
+          free_movies_count: 0,
+          movies: [],
+        },
+        player_2: {
+          player_id: "player_2",
+          name: "Meera",
+          hero_id: "prabhas",
+          hero_name: "Prabhas",
+          total_score: 40,
+          total_spent: 1,
+          remaining_budget: 24,
+          free_movies_count: 0,
+          movies: [],
+        },
+      },
+    };
+    render(
+      <ResultsPage
+        results={resObj}
+        myPlayerId="player_1"
+        isHost
+        rematchReady
+        rematchReadyCount={1}
+        rematchTotalCount={2}
+        onReplay={vi.fn()}
+        onStartRematchNow={onStartRematchNow}
+        onReturnToLobby={onReturnToLobby}
+        onHome={vi.fn()}
+      />,
+    );
+    expect(screen.getByText("1 / 2 ready for rematch")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Start Rematch Now/i }));
+    expect(onStartRematchNow).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /Back to Lobby/i }));
+    expect(onReturnToLobby).toHaveBeenCalled();
   });
 
   it("renders tie-break winner and free movie full score on results screen", () => {

@@ -14,6 +14,7 @@ from app.config import Settings
 from app.engine.auction import AuctionEngine, AuctionError
 from app.engine.catalogue import MovieCatalogue, build_candidate_pool
 from app.models.schemas import (
+    AuctionMode,
     AuctionPublicState,
     GameResults,
     HeroMode,
@@ -46,6 +47,7 @@ class OnlineRoom:
     settings: Settings
     hero_mode: HeroMode
     selected_hero_ids: list[str]
+    auction_mode: AuctionMode = "classic"
     created_at: float = field(default_factory=time.monotonic)
     updated_at: float = field(default_factory=time.monotonic)
     lock: asyncio.Lock = field(default_factory=asyncio.Lock)
@@ -111,11 +113,17 @@ class OnlineRoom:
             )
 
         selected_names = [self.catalogue.get_hero_name(hid) for hid in self.selected_hero_ids]
-        needed_movies = max(2, len(self.seat_order)) * self.settings.movies_per_player
+        pool_size = self.current_pool_size()
+        needed_movies = (
+            pool_size
+            if self.auction_mode == "open_auction"
+            else max(2, len(self.seat_order)) * self.settings.movies_per_player
+        )
 
         return AuctionPublicState(
             game_id=f"lobby-{self.room_code}",
             mode="online",
+            auction_mode=self.auction_mode,
             room_code=self.room_code,
             hero_mode=self.hero_mode,
             selected_hero_ids=list(self.selected_hero_ids),
@@ -127,13 +135,17 @@ class OnlineRoom:
             initial_budget=self.settings.initial_budget,
             movies_per_player=self.settings.movies_per_player,
             min_bid_increment=self.settings.min_bid_increment,
-            turn_duration_seconds=self.settings.turn_duration_seconds,
+            turn_duration_seconds=(
+                self.settings.open_bidding_timer_seconds
+                if self.auction_mode == "open_auction" or len(self.seat_order) > 2
+                else self.settings.turn_duration_seconds
+            ),
             turn_seq=0,
             turn_deadline_epoch_ms=None,
             server_now_epoch_ms=_now_ms(),
             player_order=list(self.seat_order),
             players=players_public,
-            pool_size=self.current_pool_size(),
+            pool_size=pool_size,
             unique_movies_selected=needed_movies,
             results_available=False,
         )
@@ -216,6 +228,7 @@ class RoomManager:
         player_specs: list[tuple[PlayerSlot, str]],
         hero_mode: HeroMode,
         selected_hero_ids: list[str],
+        auction_mode: AuctionMode = "classic",
     ) -> AuctionEngine:
         await self.cleanup_stale()
         clean_heroes = self._normalize_hero_selection(
@@ -228,6 +241,7 @@ class RoomManager:
             hero_mode=hero_mode,
             selected_hero_ids=clean_heroes,
             mode="local",
+            auction_mode=auction_mode,
             initial_budget=self.settings.initial_budget,
             movies_per_player=self.settings.movies_per_player,
             max_players=self.settings.max_players,
@@ -263,11 +277,14 @@ class RoomManager:
         hero_mode: HeroMode = "single",
         hero_id: Optional[str] = None,
         selected_hero_ids: Optional[list[str]] = None,
+        auction_mode: AuctionMode = "classic",
     ) -> tuple[OnlineRoom, LobbySeat]:
         await self.cleanup_stale()
         clean_name = player_name.strip()
         if not clean_name:
             raise AuctionError("INVALID_NAME", "Player name cannot be empty")
+        if auction_mode not in ("classic", "open_auction"):
+            raise AuctionError("INVALID_MODE", f"Unknown auction mode '{auction_mode}'")
         clean_heroes = self._normalize_hero_selection(
             hero_mode=hero_mode,
             hero_id=hero_id,
@@ -282,6 +299,7 @@ class RoomManager:
                 settings=self.settings,
                 hero_mode=hero_mode,
                 selected_hero_ids=clean_heroes,
+                auction_mode=auction_mode,
             )
             slot = "player_1"
             seat = LobbySeat(
@@ -315,8 +333,14 @@ class RoomManager:
             raise AuctionError("INVALID_NAME", "Player name cannot be empty")
 
         async with room.lock:
-            if room.engine is not None:
+            if room.engine is not None and room.engine.phase != "completed":
                 raise AuctionError("GAME_STARTED", "This auction has already started")
+            if room.engine is not None and room.engine.phase == "completed":
+                room.cancel_timer()
+                room.engine = None
+                for s in room.seats.values():
+                    s.ready = False
+                    s.rematch_ready = False
             if len(room.seat_order) >= self.settings.max_players:
                 raise AuctionError(
                     "ROOM_FULL",
@@ -446,15 +470,19 @@ class RoomManager:
                 f"Need at least {self.settings.min_players} players to start.",
             )
         specs = [(slot, room.seats[slot].name) for slot in room.seat_order]
-        needed_movies = len(specs) * self.settings.movies_per_player
         pool_size = room.current_pool_size()
-        if pool_size <= needed_movies:
-            raise AuctionError(
-                "INSUFFICIENT_MOVIES",
-                f"Selected pool has {pool_size} unique films; {len(specs)} players require "
-                f"strictly more than {needed_movies} (at least {needed_movies + 1}). "
-                f"Switch to Multi-Hero mode or add more heroes.",
-            )
+        if room.auction_mode == "open_auction":
+            if pool_size < 1:
+                raise AuctionError("INSUFFICIENT_MOVIES", "Select at least one hero with movies.")
+        else:
+            needed_movies = len(specs) * self.settings.movies_per_player
+            if pool_size <= needed_movies:
+                raise AuctionError(
+                    "INSUFFICIENT_MOVIES",
+                    f"Selected pool has {pool_size} unique films; {len(specs)} players require "
+                    f"strictly more than {needed_movies} (at least {needed_movies + 1}). "
+                    f"Switch to Multi-Hero mode or add more heroes.",
+                )
 
         for seat in room.seats.values():
             seat.ready = True
@@ -467,6 +495,7 @@ class RoomManager:
             hero_mode=room.hero_mode,
             selected_hero_ids=list(room.selected_hero_ids),
             mode="online",
+            auction_mode=room.auction_mode,
             room_code=room.room_code,
             initial_budget=self.settings.initial_budget,
             movies_per_player=self.settings.movies_per_player,
@@ -478,7 +507,10 @@ class RoomManager:
             fallback_policy=self.settings.fallback_policy,
         )
         room.engine.perform_coin_toss(begin_immediately=False)
-        self._schedule_coin_toss_end(room)
+        if room.engine.phase == "bidding":
+            self._schedule_turn_timeout(room)
+        else:
+            self._schedule_coin_toss_end(room)
 
     async def update_lobby_profile(
         self,
@@ -489,6 +521,7 @@ class RoomManager:
         hero_mode: Optional[HeroMode] = None,
         hero_id: Optional[str] = None,
         selected_hero_ids: Optional[list[str]] = None,
+        auction_mode: Optional[AuctionMode] = None,
     ) -> None:
         async with room.lock:
             if room.engine is not None:
@@ -503,6 +536,17 @@ class RoomManager:
             updating_heroes = (
                 hero_mode is not None or hero_id is not None or selected_hero_ids is not None
             )
+            if auction_mode is not None:
+                if not seat.is_host:
+                    raise AuctionError(
+                        "HOST_ONLY",
+                        "Only the room host can change the auction mode.",
+                    )
+                if auction_mode not in ("classic", "open_auction"):
+                    raise AuctionError("INVALID_MODE", f"Unknown auction mode '{auction_mode}'")
+                room.auction_mode = auction_mode
+                for s in room.seats.values():
+                    s.ready = False
             if updating_heroes:
                 if not seat.is_host:
                     raise AuctionError(
@@ -521,6 +565,122 @@ class RoomManager:
                     s.ready = False
             else:
                 seat.ready = False
+            room.updated_at = time.monotonic()
+        await self.broadcast_state(room)
+
+    async def remove_player(
+        self,
+        room: OnlineRoom,
+        actor_id: PlayerSlot,
+        target_player_id: Optional[str],
+    ) -> None:
+        """Host removes a player before the game starts (or after completion)."""
+        kicked_ws: Optional[WebSocket] = None
+        async with room.lock:
+            actor = room.seats.get(actor_id)
+            if actor is None or not actor.is_host:
+                raise AuctionError("HOST_ONLY", "Only the room host can remove players.")
+            if room.engine is not None and room.engine.phase != "completed":
+                raise AuctionError("GAME_STARTED", "Cannot remove players while the auction is running.")
+            if not target_player_id or target_player_id not in room.seats:
+                raise AuctionError("INVALID_PLAYER", "Player not found in this room.")
+            if target_player_id == actor_id:
+                raise AuctionError("CANNOT_REMOVE_HOST", "The host cannot remove themselves.")
+
+            room.seat_order = [s for s in room.seat_order if s != target_player_id]
+            room.seats.pop(target_player_id, None)
+            kicked_ws = room.connections.pop(target_player_id, None)
+            if room.engine is not None and room.engine.phase == "completed":
+                room.cancel_timer()
+                room.engine = None
+                for s in room.seats.values():
+                    s.ready = False
+                    s.rematch_ready = False
+            room.updated_at = time.monotonic()
+
+        if kicked_ws is not None:
+            await self.send_json(
+                kicked_ws,
+                {"type": "kicked", "message": "You were removed from the room by the host."},
+            )
+            try:
+                await kicked_ws.close(code=4403, reason="KICKED")
+            except Exception:
+                pass
+        await self.broadcast_state(room)
+
+    async def leave_room(self, room: OnlineRoom, player_id: PlayerSlot) -> None:
+        """Explicit leave (clicking Leave / Return to Home) frees seat in lobby or post-game."""
+        should_broadcast = False
+        async with room.lock:
+            seat = room.seats.get(player_id)
+            if seat is None:
+                return
+            room.connections.pop(player_id, None)
+            if room.engine is None or room.engine.phase == "completed":
+                was_host = seat.is_host
+                room.seat_order = [s for s in room.seat_order if s != player_id]
+                room.seats.pop(player_id, None)
+                if not room.seat_order:
+                    room.cancel_timer()
+                    self.rooms.pop(room.room_code, None)
+                    return
+                if was_host:
+                    room.seats[room.seat_order[0]].is_host = True
+                if room.engine is not None and room.engine.phase == "completed":
+                    room.cancel_timer()
+                    room.engine = None
+                    for s in room.seats.values():
+                        s.ready = False
+                        s.rematch_ready = False
+                should_broadcast = True
+            else:
+                seat.connected = False
+                should_broadcast = True
+            room.updated_at = time.monotonic()
+        if should_broadcast:
+            await self.broadcast_state(room)
+
+    async def return_to_lobby(self, room: OnlineRoom, player_id: PlayerSlot) -> None:
+        """Host resets a finished game back to the lobby for rematch setup."""
+        async with room.lock:
+            seat = room.seats.get(player_id)
+            if seat is None or not seat.is_host:
+                raise AuctionError("HOST_ONLY", "Only the room host can return to the lobby.")
+            if room.engine is not None and room.engine.phase != "completed":
+                raise AuctionError("INVALID_PHASE", "Cannot return to lobby during an active auction.")
+            room.cancel_timer()
+            room.engine = None
+            for s in room.seats.values():
+                s.ready = False
+                s.rematch_ready = False
+            room.updated_at = time.monotonic()
+        await self.broadcast_state(room)
+
+    async def pause_game(self, room: OnlineRoom, player_id: PlayerSlot) -> None:
+        """Host pauses an active bidding round and freezes the server timer."""
+        async with room.lock:
+            seat = room.seats.get(player_id)
+            if seat is None or not seat.is_host:
+                raise AuctionError("HOST_ONLY", "Only the room host can pause the auction.")
+            if room.engine is None:
+                raise AuctionError("NOT_STARTED", "Auction has not started yet.")
+            room.engine.pause_auction(actor_name=seat.name)
+            room.cancel_timer()
+            room.updated_at = time.monotonic()
+        await self.broadcast_state(room)
+
+    async def resume_game(self, room: OnlineRoom, player_id: PlayerSlot) -> None:
+        """Host resumes a paused bidding round with the remaining time intact."""
+        async with room.lock:
+            seat = room.seats.get(player_id)
+            if seat is None or not seat.is_host:
+                raise AuctionError("HOST_ONLY", "Only the room host can resume the auction.")
+            if room.engine is None:
+                raise AuctionError("NOT_STARTED", "Auction has not started yet.")
+            room.engine.resume_auction()
+            room.cancel_timer()
+            self._schedule_turn_timeout(room)
             room.updated_at = time.monotonic()
         await self.broadcast_state(room)
 

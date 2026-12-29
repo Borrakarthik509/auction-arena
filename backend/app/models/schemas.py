@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field
 Grade = Literal["E", "D", "C", "B", "A", "S"]
 GamePhase = Literal["waiting", "coin_toss", "bidding", "round_transition", "completed"]
 GameMode = Literal["local", "online"]
+AuctionMode = Literal["classic", "open_auction"]
 HeroMode = Literal["single", "multi"]
 CoinSide = Literal["heads", "tails"]
 PlayerSlot = str
@@ -121,6 +122,7 @@ class PlayerPublicState(BaseModel):
     empty_slots: int
     is_full: bool
     is_frozen: bool = False
+    is_eliminated: bool = False
     passed_this_round: bool = False
     is_host: bool = False
     connected: bool = True
@@ -143,8 +145,11 @@ class AuctionEvent(BaseModel):
         "pass",
         "timeout",
         "round_won",
+        "movie_unsold",
         "auto_allocated",
         "fallback_allocated",
+        "auction_paused",
+        "auction_resumed",
     ]
     player_id: Optional[PlayerSlot] = None
     player_name: Optional[str] = None
@@ -157,10 +162,11 @@ class AuctionEvent(BaseModel):
 class RoundSummary(BaseModel):
     round_number: int
     movie: PublicMovie
-    winner_id: PlayerSlot
-    winner_name: str
+    winner_id: Optional[PlayerSlot] = None
+    winner_name: Optional[str] = None
     final_price: int
     is_free: bool
+    is_unsold: bool = False
     allocation_reason: Literal[
         "auction_won",
         "uncontested_opening",
@@ -171,6 +177,8 @@ class RoundSummary(BaseModel):
         "starter_zero_budget",
         "solo_take",
         "solo_pass_free",
+        "unsold_no_bids",
+        "unsold_all_passed",
     ]
 
 
@@ -179,6 +187,7 @@ class AuctionPublicState(BaseModel):
 
     game_id: str
     mode: GameMode
+    auction_mode: AuctionMode = "classic"
     room_code: Optional[str] = None
     hero_mode: HeroMode = "single"
     selected_hero_ids: list[str] = Field(default_factory=list)
@@ -193,6 +202,9 @@ class AuctionPublicState(BaseModel):
     turn_duration_seconds: float
     turn_seq: int
     turn_deadline_epoch_ms: Optional[int] = None
+    is_paused: bool = False
+    paused_remaining_ms: Optional[int] = None
+    paused_by_name: Optional[str] = None
     server_now_epoch_ms: int
     player_order: list[PlayerSlot] = Field(default_factory=list)
     players: dict[PlayerSlot, PlayerPublicState]
@@ -210,6 +222,7 @@ class AuctionPublicState(BaseModel):
     last_round_result: Optional[RoundSummary] = None
     history: list[AuctionEvent] = Field(default_factory=list)
     completed_rounds: list[RoundSummary] = Field(default_factory=list)
+    unsold_movies: list[RoundSummary] = Field(default_factory=list)
     pool_size: int = 0
     unique_movies_selected: int = 10
     results_available: bool = False
@@ -236,12 +249,14 @@ class PlayerResult(BaseModel):
 class GameResults(BaseModel):
     game_id: str
     mode: GameMode
+    auction_mode: AuctionMode = "classic"
     room_code: Optional[str] = None
     hero_mode: HeroMode = "single"
     selected_hero_names: list[str] = Field(default_factory=list)
     max_possible_score: int
     standings: list[PlayerSlot] = Field(default_factory=list)
     players: dict[PlayerSlot, PlayerResult]
+    unsold_movies: list[RoundSummary] = Field(default_factory=list)
     winner_id: Optional[PlayerSlot] = None
     winner_ids: list[PlayerSlot] = Field(default_factory=list)
     winner_name: Optional[str] = None
@@ -269,6 +284,7 @@ class LocalGameCreateRequest(BaseModel):
     players: Optional[list[LocalPlayerInput]] = None
     hero_mode: HeroMode = "single"
     selected_hero_ids: Optional[list[str]] = None
+    auction_mode: AuctionMode = "classic"
 
 
 class LocalBidRequest(BaseModel):
@@ -301,6 +317,7 @@ class OnlineCreateRoomRequest(BaseModel):
     hero_id: Optional[str] = None
     hero_mode: HeroMode = "single"
     selected_hero_ids: Optional[list[str]] = None
+    auction_mode: AuctionMode = "classic"
 
 
 class OnlineJoinRoomRequest(BaseModel):

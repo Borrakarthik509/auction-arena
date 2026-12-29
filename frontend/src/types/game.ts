@@ -6,6 +6,7 @@
 export type Grade = "E" | "D" | "C" | "B" | "A" | "S";
 export type GamePhase = "waiting" | "coin_toss" | "bidding" | "round_transition" | "completed";
 export type GameMode = "local" | "online";
+export type AuctionMode = "classic" | "open_auction";
 export type HeroMode = "single" | "multi";
 export type CoinSide = "heads" | "tails";
 export type PlayerSlot = string;
@@ -46,6 +47,7 @@ export interface PlayerPublicState {
   empty_slots: number;
   is_full: boolean;
   is_frozen?: boolean;
+  is_eliminated?: boolean;
   passed_this_round?: boolean;
   is_host?: boolean;
   connected: boolean;
@@ -68,8 +70,11 @@ export interface AuctionEvent {
     | "pass"
     | "timeout"
     | "round_won"
+    | "movie_unsold"
     | "auto_allocated"
-    | "fallback_allocated";
+    | "fallback_allocated"
+    | "auction_paused"
+    | "auction_resumed";
   player_id: PlayerSlot | null;
   player_name: string | null;
   amount: number | null;
@@ -81,10 +86,11 @@ export interface AuctionEvent {
 export interface RoundSummary {
   round_number: number;
   movie: PublicMovie;
-  winner_id: PlayerSlot;
-  winner_name: string;
+  winner_id: PlayerSlot | null;
+  winner_name: string | null;
   final_price: number;
   is_free: boolean;
+  is_unsold?: boolean;
   allocation_reason:
     | "auction_won"
     | "uncontested_opening"
@@ -94,12 +100,15 @@ export interface RoundSummary {
     | "fallback_free"
     | "starter_zero_budget"
     | "solo_take"
-    | "solo_pass_free";
+    | "solo_pass_free"
+    | "unsold_no_bids"
+    | "unsold_all_passed";
 }
 
 export interface AuctionPublicState {
   game_id: string;
   mode: GameMode;
+  auction_mode?: AuctionMode;
   room_code: string | null;
   hero_mode?: HeroMode;
   selected_hero_ids?: string[];
@@ -114,6 +123,9 @@ export interface AuctionPublicState {
   turn_duration_seconds: number;
   turn_seq: number;
   turn_deadline_epoch_ms: number | null;
+  is_paused?: boolean;
+  paused_remaining_ms?: number | null;
+  paused_by_name?: string | null;
   server_now_epoch_ms: number;
   player_order?: PlayerSlot[];
   players: Record<PlayerSlot, PlayerPublicState>;
@@ -131,6 +143,7 @@ export interface AuctionPublicState {
   last_round_result: RoundSummary | null;
   history: AuctionEvent[];
   completed_rounds: RoundSummary[];
+  unsold_movies?: RoundSummary[];
   pool_size: number;
   unique_movies_selected: number;
   results_available: boolean;
@@ -166,12 +179,14 @@ export interface PlayerResult {
 export interface GameResults {
   game_id: string;
   mode: GameMode;
+  auction_mode?: AuctionMode;
   room_code: string | null;
   hero_mode?: HeroMode;
   selected_hero_names?: string[];
   max_possible_score: number;
   standings?: PlayerSlot[];
   players: Record<PlayerSlot, PlayerResult>;
+  unsold_movies?: RoundSummary[];
   winner_id: PlayerSlot | null;
   winner_ids?: PlayerSlot[];
   winner_name: string | null;

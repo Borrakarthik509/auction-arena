@@ -14,7 +14,9 @@ import {
   fetchOnlineResults,
   joinOnlineRoom,
   passLocalTurn,
+  pauseLocalGame,
   placeLocalBid,
+  resumeLocalGame,
   takeLocalOffer,
   triggerLocalTimeout,
 } from "./lib/api";
@@ -25,6 +27,7 @@ import { OnlineLobbyPage } from "./pages/OnlineLobbyPage";
 import { ResultsPage } from "./pages/ResultsPage";
 import { WelcomePage } from "./pages/WelcomePage";
 import type {
+  AuctionMode,
   AuctionPublicState,
   ConnectionStatus,
   GameResults,
@@ -86,6 +89,7 @@ export default function App() {
     players: Array<{ name: string }>;
     hero_mode: HeroMode;
     selected_hero_ids: string[];
+    auction_mode: AuctionMode;
   } | null>(null);
 
   // Load hero catalogue from backend on mount
@@ -158,6 +162,16 @@ export default function App() {
           } else if (msg.type === "game_results") {
             setResults(msg.results as GameResults);
             setScreen("results");
+          } else if (msg.type === "kicked") {
+            intentionalCloseRef.current = true;
+            sessionStorage.removeItem(SESSION_KEY);
+            setOnlineSession(null);
+            setMyPlayerId(null);
+            setGameState(null);
+            setResults(null);
+            setConnectionStatus("idle");
+            setError(msg.message ?? "You were removed from the room by the host.");
+            setScreen("welcome");
           } else if (msg.type === "error") {
             setError(msg.message ?? "Action rejected by server.");
           }
@@ -167,9 +181,14 @@ export default function App() {
       };
 
       ws.onclose = (ev) => {
-        if (intentionalCloseRef.current || ev.code === 4401 || ev.code === 4404) {
+        if (
+          intentionalCloseRef.current ||
+          ev.code === 4401 ||
+          ev.code === 4403 ||
+          ev.code === 4404
+        ) {
           setConnectionStatus("disconnected");
-          if (ev.code === 4401 || ev.code === 4404) {
+          if (ev.code === 4401 || ev.code === 4403 || ev.code === 4404) {
             sessionStorage.removeItem(SESSION_KEY);
           }
           return;
@@ -236,6 +255,13 @@ export default function App() {
   }, [gameState, results]);
 
   const handleGoHome = useCallback(() => {
+    if (wsRef.current?.readyState === WebSocket.OPEN) {
+      try {
+        wsRef.current.send(JSON.stringify({ type: "leave_room" }));
+      } catch {
+        // Ignore close race
+      }
+    }
     closeSocket();
     sessionStorage.removeItem(SESSION_KEY);
     setOnlineSession(null);
@@ -254,6 +280,7 @@ export default function App() {
     players: Array<{ name: string }>;
     hero_mode: HeroMode;
     selected_hero_ids: string[];
+    auction_mode: AuctionMode;
   }) => {
     setBusy(true);
     setError(null);
@@ -326,6 +353,7 @@ export default function App() {
     player_name: string;
     hero_mode: HeroMode;
     selected_hero_ids: string[];
+    auction_mode: AuctionMode;
   }) => {
     setBusy(true);
     setError(null);
@@ -501,7 +529,7 @@ export default function App() {
 
   const handleReplay = () => {
     if (gameState?.mode === "online" && myPlayerId) {
-      const currentReady = gameState.players[myPlayerId].ready;
+      const currentReady = gameState.players[myPlayerId]?.ready ?? false;
       sendWs({ type: "ready", ready: !currentReady });
       return;
     }
@@ -512,10 +540,41 @@ export default function App() {
     }
   };
 
+  const handleTogglePause = async () => {
+    if (!gameState || gameState.phase !== "bidding") return;
+    setError(null);
+    if (gameState.mode === "online") {
+      sendWs({ type: gameState.is_paused ? "resume_game" : "pause_game" });
+      return;
+    }
+    setBusy(true);
+    try {
+      const next = gameState.is_paused
+        ? await resumeLocalGame(gameState.game_id)
+        : await pauseLocalGame(gameState.game_id);
+      applyPublicState(next);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update pause state.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const showRoundInHeader =
     screen === "playing" &&
     gameState !== null &&
     (gameState.phase === "bidding" || gameState.phase === "round_transition");
+
+  const isHostOnline = Boolean(
+    gameState?.mode === "online" &&
+      myPlayerId &&
+      (gameState.players[myPlayerId]?.is_host || myPlayerId === "player_1"),
+  );
+  const onlineOrder = gameState?.player_order ?? Object.keys(gameState?.players ?? {});
+  const rematchReadyCount =
+    gameState?.mode === "online"
+      ? onlineOrder.filter((s) => gameState.players[s]?.ready).length
+      : 0;
 
   const opponentId: PlayerSlot | null =
     myPlayerId !== null && gameState
@@ -525,11 +584,16 @@ export default function App() {
       : null;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#D5D9E0] text-[#18181B]">
+    <div className="flex min-h-[100dvh] flex-col bg-[#0D0D10] text-[#F4F3EF]">
       <Header
         roundNumber={showRoundInHeader ? gameState.round_number : undefined}
         totalRounds={gameState?.total_rounds ?? 10}
         mode={screen === "playing" || screen === "results" || screen === "online_lobby" ? gameState?.mode ?? (screen === "online_lobby" ? "online" : undefined) : undefined}
+        auctionMode={
+          screen === "playing" || screen === "results" || screen === "online_lobby"
+            ? gameState?.auction_mode
+            : undefined
+        }
         connectionStatus={connectionStatus}
         roomCode={gameState?.room_code}
         onOpenRules={() => setRulesOpen(true)}
@@ -578,11 +642,15 @@ export default function App() {
           onUpdateConfig={(cfg) =>
             sendWs({
               type: "update_profile",
-              hero_mode: cfg.hero_mode,
-              selected_hero_ids: cfg.selected_hero_ids,
+              ...(cfg.hero_mode !== undefined ? { hero_mode: cfg.hero_mode } : {}),
+              ...(cfg.selected_hero_ids !== undefined
+                ? { selected_hero_ids: cfg.selected_hero_ids }
+                : {}),
+              ...(cfg.auction_mode !== undefined ? { auction_mode: cfg.auction_mode } : {}),
             })
           }
           onStartGame={() => sendWs({ type: "start_game" })}
+          onKickPlayer={(playerId) => sendWs({ type: "kick_player", player_id: playerId })}
           onLeaveRoom={handleGoHome}
         />
       )}
@@ -606,6 +674,8 @@ export default function App() {
             serverClockOffsetMs={serverClockOffsetMs}
             busy={busy}
             errorMessage={error}
+            canPause={gameState.mode === "local" || isHostOnline}
+            onTogglePause={handleTogglePause}
             onBid={handleBid}
             onTake={handleTake}
             onPass={handlePass}
@@ -617,25 +687,30 @@ export default function App() {
         <ResultsPage
           results={results}
           myPlayerId={myPlayerId}
+          isHost={isHostOnline}
           rematchReady={
             gameState?.mode === "online" && myPlayerId
-              ? gameState.players[myPlayerId].ready
+              ? gameState.players[myPlayerId]?.ready ?? false
               : false
           }
+          rematchReadyCount={rematchReadyCount}
+          rematchTotalCount={onlineOrder.length}
           opponentRematchReady={
             gameState?.mode === "online" && opponentId
-              ? gameState.players[opponentId].ready
+              ? gameState.players[opponentId]?.ready ?? false
               : false
           }
           onReplay={handleReplay}
+          onStartRematchNow={() => sendWs({ type: "start_game" })}
+          onReturnToLobby={() => sendWs({ type: "return_to_lobby" })}
           onHome={handleGoHome}
         />
       )}
 
-      <footer className="mt-auto px-4 pb-5 pt-6 text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-400/45 bg-[#ECEFF4]/85 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-zinc-600 shadow-2xs backdrop-blur-sm">
-          <span className="h-1.5 w-1.5 rounded-full bg-rose-800" />
-          made by <span className="font-bold text-zinc-900">kittynoir</span>
+      <footer className="mt-auto px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 text-center">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#26262F] bg-[#15151B]/90 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-wide text-[#9C9A94] backdrop-blur-sm">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#C9A24B]" />
+          made by <span className="font-bold text-[#F4F3EF]">kittynoir</span>
         </span>
       </footer>
 

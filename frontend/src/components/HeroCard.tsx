@@ -5,29 +5,29 @@ import type { HeroInfo } from "../types/game";
 interface HeroCardProps {
   hero: HeroInfo;
   selected: boolean;
-  accent?: "teal" | "indigo" | "ink";
+  accent?: "gold" | "emerald" | "ink";
   onSelect: (heroId: string) => void;
 }
 
 const ACCENT_STYLES = {
-  teal: {
-    selected: "border-emerald-700 bg-emerald-100/60/70 ring-1 ring-emerald-700/25",
-    badge: "bg-emerald-700 text-white",
-    check: "bg-emerald-700 text-white",
+  gold: {
+    selected: "border-[#C9A24B]/70 bg-[#C9A24B]/10",
+    badge: "bg-[#C9A24B] text-[#11100B]",
+    check: "bg-[#C9A24B] text-[#11100B]",
   },
-  indigo: {
-    selected: "border-rose-800 bg-rose-100/60 ring-1 ring-rose-700/25",
-    badge: "bg-rose-800 text-white",
-    check: "bg-rose-800 text-white",
+  emerald: {
+    selected: "border-emerald-500/55 bg-emerald-500/10",
+    badge: "bg-emerald-500 text-[#071510]",
+    check: "bg-emerald-500 text-[#071510]",
   },
   ink: {
-    selected: "border-rose-800 bg-rose-100/55 ring-1 ring-rose-700/25",
-    badge: "bg-gradient-to-br from-rose-800 to-rose-950 text-white",
-    check: "bg-rose-800 text-white",
+    selected: "border-[#C9A24B]/70 bg-[#C9A24B]/10",
+    badge: "bg-[#C9A24B] text-[#11100B]",
+    check: "bg-[#C9A24B] text-[#11100B]",
   },
 };
 
-export function HeroCard({ hero, selected, accent = "ink", onSelect }: HeroCardProps) {
+export function HeroCard({ hero, selected, accent = "gold", onSelect }: HeroCardProps) {
   const styles = ACCENT_STYLES[accent];
   const initials = HERO_INITIALS[hero.id] ?? hero.name.slice(0, 2).toUpperCase();
 
@@ -36,33 +36,31 @@ export function HeroCard({ hero, selected, accent = "ink", onSelect }: HeroCardP
       type="button"
       onClick={() => onSelect(hero.id)}
       aria-pressed={selected}
-      className={`group flex min-h-[54px] w-full items-center justify-between gap-3 rounded-2xl border px-3.5 py-2.5 text-left transition active:scale-[0.98] ${
+      className={`group flex min-h-[54px] w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition active:scale-[0.985] ${
         selected
           ? styles.selected
-          : "border-zinc-400/50 bg-[#ECEFF4] hover:border-rose-400/70 hover:bg-rose-100/35"
+          : "border-[#26262F] bg-[#18181E] hover:border-[#3A3A47] hover:bg-[#1D1D25]"
       }`}
     >
       <div className="flex min-w-0 items-center gap-3">
         <span
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-[11px] font-bold tracking-tight transition ${
-            selected ? styles.badge : "bg-[#D6DBE3] text-zinc-600 group-hover:bg-rose-200/70 group-hover:text-rose-800"
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold tracking-tight transition ${
+            selected
+              ? styles.badge
+              : "bg-[#23232C] text-[#B4B2AC] group-hover:text-[#F4F3EF]"
           }`}
         >
           {initials}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-zinc-900">{hero.name}</p>
-          <p className="font-mono text-[11px] text-zinc-600">
-            {hero.movie_count} films
-          </p>
+          <p className="truncate text-sm font-semibold text-[#F4F3EF]">{hero.name}</p>
+          <p className="font-mono text-[11px] text-[#7F7E79]">{hero.movie_count} films</p>
         </div>
       </div>
 
       <span
         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition ${
-          selected
-            ? `${styles.check} border-transparent`
-            : "border-zinc-400/70 bg-[#ECEFF4]"
+          selected ? `${styles.check} border-transparent` : "border-[#3C3C48] bg-transparent"
         }`}
       >
         {selected && <Check className="h-3 w-3 stroke-[3]" />}

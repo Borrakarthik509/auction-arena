@@ -18,17 +18,21 @@ export function CountdownRing({
 
   const isLow = active && wholeSeconds <= 5;
   const strokeColor = !active
-    ? "#AEB5C2"
+    ? "#3A3A47"
     : isLow
-      ? "#E11D48"
+      ? "#EF4444"
       : wholeSeconds <= 10
-        ? "#F59E0B"
-        : "#9F1239";
+        ? "#D97706"
+        : "#C9A24B";
 
   return (
     <div
-      className={`relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#E1E5EC] sm:h-24 sm:w-24 ${
-        isLow ? "ring-4 ring-rose-100" : "ring-1 ring-slate-200/80"
+      className={`relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#111115] transition-colors sm:h-24 sm:w-24 ${
+        isLow
+          ? "ring-2 ring-rose-500/40"
+          : active
+            ? "ring-1 ring-[#2E2E3A]"
+            : "ring-1 ring-[#23232C] opacity-75"
       }`}
       aria-label={`Timer ${wholeSeconds} seconds remaining`}
     >
@@ -38,8 +42,8 @@ export function CountdownRing({
           cy="42"
           r={radius}
           fill="none"
-          stroke="#C8CFD9"
-          strokeWidth="6.5"
+          stroke="#23232C"
+          strokeWidth="5.5"
         />
         <circle
           cx="42"
@@ -47,7 +51,7 @@ export function CountdownRing({
           r={radius}
           fill="none"
           stroke={strokeColor}
-          strokeWidth="6.5"
+          strokeWidth="5.5"
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={strokeDashoffset}
@@ -57,12 +61,12 @@ export function CountdownRing({
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
           className={`font-mono text-2xl font-bold tabular-nums leading-none sm:text-[26px] ${
-            isLow ? "text-rose-600" : "text-zinc-900"
+            isLow ? "text-rose-400" : active ? "text-[#F4F3EF]" : "text-[#7F7E79]"
           }`}
         >
           {active ? wholeSeconds : "—"}
         </span>
-        <span className="mt-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-zinc-600">
+        <span className="mt-0.5 font-mono text-[9px] font-medium uppercase tracking-wider text-[#7F7E79]">
           sec
         </span>
       </div>

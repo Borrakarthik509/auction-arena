@@ -1,4 +1,5 @@
 import type {
+  AuctionMode,
   AuctionPublicState,
   GameResults,
   HeroInfo,
@@ -73,6 +74,7 @@ export function createLocalGame(payload: {
   players?: Array<{ name: string }>;
   hero_mode?: HeroMode;
   selected_hero_ids?: string[];
+  auction_mode?: AuctionMode;
   player_1_name?: string;
   player_1_hero_id?: string;
   player_2_name?: string;
@@ -148,6 +150,18 @@ export function triggerLocalTimeout(
   });
 }
 
+export function pauseLocalGame(gameId: string): Promise<AuctionPublicState> {
+  return requestJson<AuctionPublicState>(`/api/local/games/${gameId}/pause`, {
+    method: "POST",
+  });
+}
+
+export function resumeLocalGame(gameId: string): Promise<AuctionPublicState> {
+  return requestJson<AuctionPublicState>(`/api/local/games/${gameId}/resume`, {
+    method: "POST",
+  });
+}
+
 export function fetchLocalResults(gameId: string): Promise<GameResults> {
   return requestJson<GameResults>(`/api/local/games/${gameId}/results`);
 }
@@ -157,6 +171,7 @@ export function createOnlineRoom(payload: {
   hero_id?: string;
   hero_mode?: HeroMode;
   selected_hero_ids?: string[];
+  auction_mode?: AuctionMode;
 }): Promise<OnlineSeatSession> {
   return requestJson<OnlineSeatSession>("/api/rooms", {
     method: "POST",

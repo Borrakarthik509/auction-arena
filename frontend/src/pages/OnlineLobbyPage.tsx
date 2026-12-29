@@ -5,17 +5,21 @@ import {
   CheckSquare,
   Copy,
   Crown,
+  Gavel,
   Info,
+  Layers,
   Loader2,
   LogIn,
   Play,
   Plus,
+  Trash2,
   Users,
   Wifi,
   WifiOff,
 } from "lucide-react";
 import { HeroCard } from "../components/HeroCard";
 import type {
+  AuctionMode,
   AuctionPublicState,
   HeroInfo,
   HeroMode,
@@ -33,15 +37,24 @@ interface OnlineLobbyPageProps {
     player_name: string;
     hero_mode: HeroMode;
     selected_hero_ids: string[];
+    auction_mode: AuctionMode;
   }) => void;
   onJoinRoom: (roomCode: string, payload: { player_name: string }) => void;
   onToggleReady: (ready: boolean) => void;
   onUpdateConfig: (payload: {
-    hero_mode: HeroMode;
-    selected_hero_ids: string[];
+    hero_mode?: HeroMode;
+    selected_hero_ids?: string[];
+    auction_mode?: AuctionMode;
   }) => void;
   onStartGame: () => void;
+  onKickPlayer?: (playerId: PlayerSlot) => void;
   onLeaveRoom: () => void;
+}
+
+function initialsOf(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return name.slice(0, 2).toUpperCase();
 }
 
 export function OnlineLobbyPage({
@@ -56,10 +69,12 @@ export function OnlineLobbyPage({
   onToggleReady,
   onUpdateConfig,
   onStartGame,
+  onKickPlayer,
   onLeaveRoom,
 }: OnlineLobbyPageProps) {
   const [tab, setTab] = useState<"create" | "join">("create");
   const [playerName, setPlayerName] = useState("");
+  const [auctionMode, setAuctionMode] = useState<AuctionMode>("classic");
   const [heroMode, setHeroMode] = useState<HeroMode>("multi");
   const [singleHero, setSingleHero] = useState<string>(heroes[0]?.id ?? "prabhas");
   const [multiHeroes, setMultiHeroes] = useState<string[]>(heroes.map((h) => h.id));
@@ -70,7 +85,7 @@ export function OnlineLobbyPage({
   const toggleMulti = (list: string[], id: string) =>
     list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
 
-  // Waiting room view once player created or joined a room
+  // Waiting room lobby view
   if (roomState && myPlayerId) {
     const order = roomState.player_order ?? Object.keys(roomState.players);
     const me = roomState.players[myPlayerId];
@@ -78,9 +93,14 @@ export function OnlineLobbyPage({
     const maxPlayers = roomState.max_players ?? 20;
     const neededMovies = Math.max(2, order.length) * roomState.movies_per_player;
     const currentMode: HeroMode = roomState.hero_mode ?? "single";
+    const currentAuctionMode: AuctionMode = roomState.auction_mode ?? "classic";
     const currentSelectedIds = roomState.selected_hero_ids ?? [];
-    const poolSufficient = roomState.pool_size > neededMovies;
+    const poolSufficient =
+      currentAuctionMode === "open_auction"
+        ? roomState.pool_size >= 1
+        : roomState.pool_size > neededMovies;
     const canHostStart = isHost && order.length >= 2 && poolSufficient;
+    const readyCount = order.filter((s) => roomState.players[s]?.ready).length;
 
     const handleCopy = async () => {
       if (!roomState.room_code) return;
@@ -89,7 +109,7 @@ export function OnlineLobbyPage({
         setCopied(true);
         window.setTimeout(() => setCopied(false), 1800);
       } catch {
-        // Fallback no-op
+        // Ignore clipboard denial
       }
     };
 
@@ -120,65 +140,93 @@ export function OnlineLobbyPage({
     };
 
     return (
-      <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
+      <main className="mx-auto w-full max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
         <button
           type="button"
           onClick={onLeaveRoom}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5F5C56] transition hover:text-[#141413]"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#9C9A94] transition hover:text-[#F4F3EF]"
         >
           <ArrowLeft className="h-4 w-4" />
           Leave room
         </button>
 
-        <div className="mt-4 animate-fade-up rounded-2xl border border-[#C4CAD4] bg-[#ECEFF4] p-5 shadow-xs sm:p-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="card-elevated mt-4 animate-fade-up rounded-2xl p-5 sm:p-8">
+          {/* Top room header & prominent room code */}
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-[#24242E] pb-5 sm:flex-row sm:items-center">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-rose-800">
-                Online Lobby · {currentMode === "multi" ? "Multi-Hero" : "Single Hero"}
-              </p>
-              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#141413]">
-                Share this room code
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9A24B]">
+                  Multiplayer Lobby
+                </span>
+                <span
+                  className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                    currentAuctionMode === "open_auction"
+                      ? "border-[#C9A24B]/40 bg-[#C9A24B]/12 text-[#DFC072]"
+                      : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                  }`}
+                >
+                  {currentAuctionMode === "open_auction" ? "Open Auction" : "Classic Auction"}
+                </span>
+              </div>
+              <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-[#F4F3EF]">
+                Invite players with this code
               </h2>
             </div>
 
             <button
               type="button"
               onClick={handleCopy}
-              className="inline-flex items-center gap-3 rounded-xl border border-[#B4BBC7] bg-[#E1E5EC] px-4 py-2.5 transition hover:border-[#141413]"
+              aria-label="Copy room code"
+              className="group inline-flex w-full items-center justify-between gap-4 rounded-xl border border-[#C9A24B]/35 bg-[#111115] px-4 py-3 transition hover:border-[#C9A24B]/70 sm:w-auto"
             >
-              <span className="font-mono text-xl font-bold tracking-[0.2em] text-[#141413]">
+              <span className="font-mono text-2xl font-bold tracking-[0.22em] text-[#DFC072]">
                 {roomState.room_code}
               </span>
-              {copied ? (
-                <Check className="h-4 w-4 text-emerald-600" />
-              ) : (
-                <Copy className="h-4 w-4 text-[#5F5C56]" />
-              )}
+              <span className="inline-flex items-center gap-1 rounded-lg bg-[#1D1D25] px-2 py-1 text-[11px] font-medium text-[#B4B2AC] group-hover:text-[#F4F3EF]">
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-400" />
+                    <span className="text-emerald-300">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>Copy</span>
+                  </>
+                )}
+              </span>
             </button>
           </div>
 
-          {/* Pool stats strip */}
-          <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D6DBE3] px-3 py-1 font-mono font-semibold text-[#141413]">
-              <Users className="h-3.5 w-3.5 text-rose-800" />
+          {/* Room stats */}
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#26262F] bg-[#111115] px-3 py-1 font-mono font-medium text-[#E5E3DD]">
+              <Users className="h-3.5 w-3.5 text-[#C9A24B]" />
               {order.length} / {maxPlayers} players
             </span>
             <span
-              className={`rounded-full px-3 py-1 font-mono font-semibold ${
+              className={`rounded-full border px-3 py-1 font-mono font-medium ${
                 poolSufficient
-                  ? "bg-emerald-50 text-emerald-800"
-                  : "bg-rose-50 text-rose-700"
+                  ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+                  : "border-rose-500/30 bg-rose-500/10 text-rose-300"
               }`}
             >
-              Pool: {roomState.pool_size} unique films (need &gt; {neededMovies})
+              {currentAuctionMode === "open_auction"
+                ? `Pool: ${roomState.pool_size} unique films (all auctioned)`
+                : `Pool: ${roomState.pool_size} unique films (need > ${neededMovies})`}
             </span>
-            <span className="rounded-full bg-[#E1E5EC] px-3 py-1 font-mono text-[#5F5C56]">
-              30s per turn
+            <span className="rounded-full border border-[#26262F] bg-[#111115] px-3 py-1 font-mono text-[#9C9A94]">
+              {currentAuctionMode === "open_auction" || order.length > 2
+                ? "20s open clock"
+                : "30s per turn"}
+            </span>
+            <span className="rounded-full border border-[#26262F] bg-[#111115] px-3 py-1 font-mono text-[#9C9A94]">
+              {readyCount} / {order.length} ready
             </span>
           </div>
 
-          {/* Joined players grid (scales cleanly up to 20!) */}
-          <div className="mt-5 grid max-h-64 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Player cards grid (single scroll on mobile, compact scroll on desktop) */}
+          <div className="mt-5 grid gap-2.5 sm:max-h-64 sm:grid-cols-2 sm:overflow-y-auto sm:pr-1 lg:grid-cols-3">
             {order.map((slot) => {
               const seat = roomState.players[slot];
               if (!seat) return null;
@@ -186,67 +234,141 @@ export function OnlineLobbyPage({
               return (
                 <div
                   key={slot}
-                  className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 ${
+                  className={`flex items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 transition ${
                     seat.ready
-                      ? "border-emerald-200 bg-emerald-50/50"
-                      : "border-[#C4CAD4] bg-[#E1E5EC]"
+                      ? "border-emerald-500/30 bg-emerald-500/[0.06]"
+                      : "border-[#26262F] bg-[#111115]"
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      {seat.is_host && (
-                        <Crown className="h-3.5 w-3.5 shrink-0 text-[#B45309]" />
-                      )}
-                      <p className="truncate text-sm font-bold text-[#141413]">
-                        {seat.name}
-                        {isMe ? " (You)" : ""}
-                      </p>
-                    </div>
-                    <div className="mt-0.5 flex items-center gap-2 font-mono text-[10px]">
-                      <span
-                        className={`inline-flex items-center gap-1 ${
-                          seat.connected ? "text-emerald-700" : "text-rose-600"
-                        }`}
-                      >
-                        {seat.connected ? (
-                          <>
-                            <Wifi className="h-2.5 w-2.5" /> Online
-                          </>
-                        ) : (
-                          <>
-                            <WifiOff className="h-2.5 w-2.5" /> Away
-                          </>
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold ${
+                        seat.is_host
+                          ? "border border-[#C9A24B]/45 bg-[#C9A24B]/15 text-[#DFC072]"
+                          : "border border-[#2C2C36] bg-[#1C1C24] text-[#B4B2AC]"
+                      }`}
+                    >
+                      {initialsOf(seat.name)}
+                    </span>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        {seat.is_host && (
+                          <Crown className="h-3.5 w-3.5 shrink-0 text-[#C9A24B]" />
                         )}
-                      </span>
+                        <p className="truncate text-sm font-semibold text-[#F4F3EF]">
+                          {seat.name}
+                          {isMe ? " (You)" : ""}
+                        </p>
+                      </div>
+                      <div className="mt-0.5 flex items-center gap-1.5 font-mono text-[10px]">
+                        {seat.connected ? (
+                          <span className="inline-flex items-center gap-1 text-emerald-400">
+                            <Wifi className="h-2.5 w-2.5" /> Online
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 text-rose-400">
+                            <WifiOff className="h-2.5 w-2.5" /> Away
+                          </span>
+                        )}
+                        {seat.is_host && (
+                          <span className="text-[#C9A24B]">· Host</span>
+                        )}
+                      </div>
                     </div>
                   </div>
-                  {seat.ready ? (
-                    <span className="shrink-0 rounded-full bg-emerald-600 px-2 py-0.5 font-mono text-[10px] font-semibold text-white">
-                      Ready
+
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span
+                      className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                        seat.ready
+                          ? "bg-emerald-500/20 text-emerald-300"
+                          : "bg-[#22222B] text-[#9C9A94]"
+                      }`}
+                    >
+                      {seat.ready ? "Ready" : "Waiting"}
                     </span>
-                  ) : (
-                    <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-800">
-                      Waiting
-                    </span>
-                  )}
+                    {isHost && !seat.is_host && onKickPlayer && (
+                      <button
+                        type="button"
+                        onClick={() => onKickPlayer(slot)}
+                        aria-label={`Remove ${seat.name}`}
+                        title={`Remove ${seat.name}`}
+                        className="flex h-7 w-7 items-center justify-center rounded-lg border border-rose-500/25 bg-rose-500/10 text-rose-400 transition hover:bg-rose-500/20"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               );
             })}
           </div>
 
-          {/* Match hero configuration (host-only controls) */}
-          <div className="mt-6 rounded-xl border border-[#C4CAD4] bg-[#E1E5EC] p-4">
+          {/* Auction Mode & Hero configuration (host-only edits) */}
+          <div className="mt-6 rounded-xl border border-[#26262F] bg-[#111115] p-4">
             {isHost ? (
               <>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="grid grid-cols-2 gap-1 rounded-lg bg-[#E6E3DC]/70 p-0.5">
+                <div className="mb-4 grid gap-2.5 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => onUpdateConfig({ auction_mode: "classic" })}
+                    className={`rounded-xl border px-3.5 py-3 text-left transition ${
+                      currentAuctionMode === "classic"
+                        ? "border-emerald-500/50 bg-emerald-500/10"
+                        : "border-[#26262F] bg-[#17171D] hover:border-[#3A3A47]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F4F3EF]">
+                        <Layers className="h-3.5 w-3.5 text-emerald-400" />
+                        Classic Auction
+                      </span>
+                      {currentAuctionMode === "classic" && (
+                        <span className="font-mono text-[10px] font-semibold uppercase text-emerald-300">
+                          Selected
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-[11px] text-[#9C9A94]">
+                      2p turn-based (TAKE/PASS) or 3–20p open bidding with zero-budget freeze.
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onUpdateConfig({ auction_mode: "open_auction" })}
+                    className={`rounded-xl border px-3.5 py-3 text-left transition ${
+                      currentAuctionMode === "open_auction"
+                        ? "border-[#C9A24B]/65 bg-[#C9A24B]/10"
+                        : "border-[#26262F] bg-[#17171D] hover:border-[#3A3A47]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F4F3EF]">
+                        <Gavel className="h-3.5 w-3.5 text-[#C9A24B]" />
+                        Open Auction
+                      </span>
+                      {currentAuctionMode === "open_auction" && (
+                        <span className="font-mono text-[10px] font-semibold uppercase text-[#DFC072]">
+                          Selected
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1 text-[11px] text-[#9C9A94]">
+                      Bid freely. No assigned starter. Unsold movies are allowed.
+                    </p>
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#22222A] pt-3.5">
+                  <div className="grid grid-cols-2 gap-1 rounded-lg border border-[#26262F] bg-[#17171D] p-0.5">
                     <button
                       type="button"
                       onClick={() => handleModeSwitch("single")}
                       className={`h-8 rounded-md px-3 text-xs font-semibold transition ${
                         currentMode === "single"
-                          ? "bg-[#ECEFF4] text-[#141413] shadow-2xs"
-                          : "text-[#5F5C56] hover:text-[#141413]"
+                          ? "bg-[#252530] text-[#F4F3EF]"
+                          : "text-[#7F7E79] hover:text-[#D6D4CE]"
                       }`}
                     >
                       Single Hero
@@ -256,8 +378,8 @@ export function OnlineLobbyPage({
                       onClick={() => handleModeSwitch("multi")}
                       className={`h-8 rounded-md px-3 text-xs font-semibold transition ${
                         currentMode === "multi"
-                          ? "bg-[#ECEFF4] text-[#141413] shadow-2xs"
-                          : "text-[#5F5C56] hover:text-[#141413]"
+                          ? "bg-[#252530] text-[#F4F3EF]"
+                          : "text-[#7F7E79] hover:text-[#D6D4CE]"
                       }`}
                     >
                       Multi-Hero
@@ -272,14 +394,14 @@ export function OnlineLobbyPage({
                           selected_hero_ids: heroes.map((h) => h.id),
                         })
                       }
-                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#B4BBC7] bg-[#ECEFF4] px-2.5 text-[11px] font-semibold text-[#141413] hover:bg-[#D6DBE3]"
+                      className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#2C2C36] bg-[#17171D] px-2.5 text-[11px] font-semibold text-[#D6D4CE] hover:border-[#C9A24B]/45"
                     >
-                      <CheckSquare className="h-3.5 w-3.5" />
+                      <CheckSquare className="h-3.5 w-3.5 text-[#C9A24B]" />
                       All {heroes.length}
                     </button>
                   )}
                 </div>
-                <p className="mt-2 text-[11px] text-[#8E8A82]">
+                <p className="mt-2 text-[11px] text-[#7F7E79]">
                   Host controls: changing mode or heroes updates the room for everyone and resets readiness.
                 </p>
                 <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -288,7 +410,7 @@ export function OnlineLobbyPage({
                       key={hero.id}
                       hero={hero}
                       selected={currentSelectedIds.includes(hero.id)}
-                      accent="ink"
+                      accent="gold"
                       onSelect={handleHeroToggle}
                     />
                   ))}
@@ -297,22 +419,22 @@ export function OnlineLobbyPage({
             ) : (
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-bold text-[#141413]">
+                  <p className="text-xs font-semibold text-[#F4F3EF]">
                     Selected Heroes · {currentMode === "multi" ? "Multi-Hero" : "Single Hero"}
                   </p>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#D6DBE3] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#5F5C56]">
-                    <Crown className="h-3 w-3 text-[#B45309]" />
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#2C2C36] bg-[#1A1A22] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#B4B2AC]">
+                    <Crown className="h-3 w-3 text-[#C9A24B]" />
                     Host only
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-[#8E8A82]">
-                  Only the room host can change the hero pool.
+                <p className="mt-1 text-[11px] text-[#7F7E79]">
+                  Only the room host can change the hero pool or auction mode.
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {(roomState.selected_hero_names ?? []).map((name) => (
                     <span
                       key={name}
-                      className="rounded-lg border border-[#C4CAD4] bg-[#ECEFF4] px-2.5 py-1 text-xs font-semibold text-[#141413]"
+                      className="rounded-lg border border-[#2A2A34] bg-[#18181E] px-2.5 py-1 text-xs font-medium text-[#E5E3DD]"
                     >
                       {name}
                     </span>
@@ -323,7 +445,7 @@ export function OnlineLobbyPage({
           </div>
 
           {!poolSufficient && (
-            <div className="mt-4 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-800">
+            <div className="mt-4 flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-2.5 text-xs font-medium text-rose-300">
               <Info className="h-4 w-4 shrink-0" />
               <span>
                 Need strictly more than {neededMovies} unique films (at least {neededMovies + 1}) for {order.length} players. Switch to Multi-Hero mode or select more heroes.
@@ -334,17 +456,19 @@ export function OnlineLobbyPage({
           {error && (
             <div
               role="alert"
-              className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-800"
+              className="mt-4 rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-2.5 text-sm font-medium text-rose-300"
             >
               {error}
             </div>
           )}
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-[#5F5C56]">
+            <p className="text-xs text-[#9C9A94]">
               {order.length >= 2
-                ? "Auto-starts when everyone is ready, or the host can start immediately."
-                : "Wait for at least 1 more player to join (up to 20 max)."}
+                ? isHost
+                  ? "Starts when everyone is ready, or click Start Game now."
+                  : "Waiting for host or all players to mark ready."
+                : "Waiting for at least 1 more player to join (up to 20 max)."}
             </p>
             <div className="flex flex-col gap-2 sm:flex-row">
               {isHost && (
@@ -352,23 +476,23 @@ export function OnlineLobbyPage({
                   type="button"
                   onClick={onStartGame}
                   disabled={!canHostStart}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-800 to-amber-800 px-5 text-sm font-bold text-white shadow-sm transition hover:from-rose-900 hover:to-amber-900 disabled:opacity-40"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#C9A24B] px-5 text-sm font-bold text-[#11100B] transition hover:bg-[#D8B767] active:scale-[0.98] disabled:opacity-40"
                 >
                   <Play className="h-4 w-4" />
-                  <span>Start Now</span>
+                  <span>Start Game</span>
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => onToggleReady(!me?.ready)}
                 disabled={!poolSufficient}
-                className={`h-12 shrink-0 rounded-xl px-6 text-sm font-semibold transition disabled:opacity-40 ${
+                className={`h-12 shrink-0 rounded-xl px-6 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-40 ${
                   me?.ready
-                    ? "border border-[#B4BBC7] bg-[#ECEFF4] text-[#141413] hover:bg-[#D6DBE3]"
-                    : "bg-[#141413] text-white hover:bg-[#2a2a28]"
+                    ? "border border-emerald-500/40 bg-emerald-500/12 text-emerald-300 hover:bg-emerald-500/18"
+                    : "border border-[#2E2E39] bg-[#1C1C24] text-[#F4F3EF] hover:border-[#C9A24B]/45"
                 }`}
               >
-                {me?.ready ? "Cancel Ready" : "I'm Ready"}
+                {me?.ready ? "Ready ✓ (Cancel)" : "I'm Ready"}
               </button>
             </div>
           </div>
@@ -399,6 +523,7 @@ export function OnlineLobbyPage({
         player_name: cleanName,
         hero_mode: heroMode,
         selected_hero_ids: heroMode === "single" ? [singleHero] : multiHeroes,
+        auction_mode: auctionMode,
       });
     } else {
       if (roomCodeInput.trim().length < 4) {
@@ -413,26 +538,26 @@ export function OnlineLobbyPage({
   };
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
+    <main className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#5F5C56] transition hover:text-[#141413]"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#9C9A94] transition hover:text-[#F4F3EF]"
       >
         <ArrowLeft className="h-4 w-4" />
         Back
       </button>
 
-      <div className="mt-4 animate-fade-up rounded-2xl border border-[#C4CAD4] bg-[#ECEFF4] p-6 shadow-xs sm:p-8">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-rose-800">
-          Online Multiplayer · Up to 20 Players
+      <div className="card-elevated mt-4 animate-fade-up rounded-2xl p-6 sm:p-8">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9A24B]">
+          Multiplayer · 2–20 Players
         </p>
-        <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#141413]">
+        <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#F4F3EF]">
           Create or join a room
         </h2>
 
-        {/* Tabs */}
-        <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-[#D6DBE3] p-1">
+        {/* Create / Join tabs */}
+        <div className="mt-5 grid grid-cols-2 gap-1 rounded-xl border border-[#26262F] bg-[#111115] p-1">
           <button
             type="button"
             onClick={() => {
@@ -441,8 +566,8 @@ export function OnlineLobbyPage({
             }}
             className={`flex h-10 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold transition ${
               tab === "create"
-                ? "bg-[#ECEFF4] text-[#141413] shadow-2xs"
-                : "text-[#5F5C56] hover:text-[#141413]"
+                ? "bg-[#202029] text-[#F4F3EF]"
+                : "text-[#7F7E79] hover:text-[#D6D4CE]"
             }`}
           >
             <Plus className="h-4 w-4" />
@@ -456,8 +581,8 @@ export function OnlineLobbyPage({
             }}
             className={`flex h-10 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold transition ${
               tab === "join"
-                ? "bg-[#ECEFF4] text-[#141413] shadow-2xs"
-                : "text-[#5F5C56] hover:text-[#141413]"
+                ? "bg-[#202029] text-[#F4F3EF]"
+                : "text-[#7F7E79] hover:text-[#D6D4CE]"
             }`}
           >
             <LogIn className="h-4 w-4" />
@@ -465,44 +590,104 @@ export function OnlineLobbyPage({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-5">
           {tab === "join" && (
             <label className="block">
-              <span className="text-xs font-semibold text-[#5F5C56]">Room Code</span>
+              <span className="text-xs font-semibold text-[#B4B2AC]">Room Code</span>
               <input
                 type="text"
                 maxLength={8}
                 value={roomCodeInput}
                 onChange={(e) => setRoomCodeInput(e.target.value.toUpperCase())}
                 placeholder="E.g. K7M2PX"
-                className="mt-1.5 h-12 w-full rounded-xl border border-[#B4BBC7] bg-[#E1E5EC] px-4 font-mono text-base font-bold uppercase tracking-[0.18em] text-[#141413] placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:tracking-normal placeholder:text-[#A8A49B] focus:border-rose-800 focus:bg-[#ECEFF4] focus:outline-none"
+                className="mt-1.5 h-12 w-full rounded-xl border border-[#2C2C36] bg-[#111115] px-4 font-mono text-base font-bold uppercase tracking-[0.2em] text-[#DFC072] placeholder:font-sans placeholder:text-sm placeholder:font-normal placeholder:tracking-normal placeholder:text-[#5F5E5B] focus:border-[#C9A24B]/60 focus:outline-none"
               />
             </label>
           )}
 
           <label className="block">
-            <span className="text-xs font-semibold text-[#5F5C56]">Your Name</span>
+            <span className="text-xs font-semibold text-[#B4B2AC]">Your Name</span>
             <input
               type="text"
               maxLength={32}
               value={playerName}
               onChange={(e) => setPlayerName(e.target.value)}
               placeholder="Enter your name"
-              className="mt-1.5 h-11 w-full rounded-xl border border-[#B4BBC7] bg-[#E1E5EC] px-3.5 text-sm font-medium text-[#141413] focus:border-rose-800 focus:bg-[#ECEFF4] focus:outline-none"
+              className="mt-1.5 h-11 w-full rounded-xl border border-[#2C2C36] bg-[#111115] px-3.5 text-sm font-medium text-[#F4F3EF] placeholder:text-[#5F5E5B] focus:border-[#C9A24B]/60 focus:outline-none"
             />
           </label>
 
           {tab === "create" ? (
-            <div className="space-y-3">
+            <div className="space-y-4">
+              {/* Two distinct Multiplayer sub-mode cards */}
+              <div>
+                <p className="mb-2 text-xs font-semibold text-[#B4B2AC]">
+                  Auction Mode
+                </p>
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => setAuctionMode("classic")}
+                    aria-pressed={auctionMode === "classic"}
+                    className={`rounded-xl border p-4 text-left transition ${
+                      auctionMode === "classic"
+                        ? "border-emerald-500/55 bg-emerald-500/10"
+                        : "border-[#26262F] bg-[#111115] hover:border-[#3A3A47]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-sm font-bold text-[#F4F3EF]">
+                        <Layers className="h-4 w-4 text-emerald-400" />
+                        Classic Auction
+                      </span>
+                      {auctionMode === "classic" && (
+                        <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase text-emerald-300">
+                          Active
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#9C9A94]">
+                      2p turn-based with TAKE/PASS, or 3–20p open bidding with zero-budget freeze.
+                    </p>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setAuctionMode("open_auction")}
+                    aria-pressed={auctionMode === "open_auction"}
+                    className={`rounded-xl border p-4 text-left transition ${
+                      auctionMode === "open_auction"
+                        ? "border-[#C9A24B]/65 bg-[#C9A24B]/10"
+                        : "border-[#26262F] bg-[#111115] hover:border-[#3A3A47]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-sm font-bold text-[#F4F3EF]">
+                        <Gavel className="h-4 w-4 text-[#C9A24B]" />
+                        Open Auction
+                      </span>
+                      {auctionMode === "open_auction" && (
+                        <span className="rounded-full bg-[#C9A24B]/20 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#DFC072]">
+                          Active
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#9C9A94]">
+                      Bid freely. No assigned starter. Unsold movies are allowed.
+                    </p>
+                  </button>
+                </div>
+              </div>
+
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#D6DBE3] p-1">
+                <div className="grid grid-cols-2 gap-1 rounded-xl border border-[#26262F] bg-[#111115] p-1">
                   <button
                     type="button"
                     onClick={() => setHeroMode("single")}
                     className={`h-9 rounded-lg px-3.5 text-xs font-semibold transition ${
                       heroMode === "single"
-                        ? "bg-[#ECEFF4] text-[#141413] shadow-2xs"
-                        : "text-[#5F5C56] hover:text-[#141413]"
+                        ? "bg-[#22222B] text-[#F4F3EF]"
+                        : "text-[#7F7E79] hover:text-[#D6D4CE]"
                     }`}
                   >
                     Single Hero
@@ -512,8 +697,8 @@ export function OnlineLobbyPage({
                     onClick={() => setHeroMode("multi")}
                     className={`h-9 rounded-lg px-3.5 text-xs font-semibold transition ${
                       heroMode === "multi"
-                        ? "bg-[#ECEFF4] text-[#141413] shadow-2xs"
-                        : "text-[#5F5C56] hover:text-[#141413]"
+                        ? "bg-[#22222B] text-[#F4F3EF]"
+                        : "text-[#7F7E79] hover:text-[#D6D4CE]"
                     }`}
                   >
                     Multi-Hero
@@ -524,9 +709,9 @@ export function OnlineLobbyPage({
                   <button
                     type="button"
                     onClick={() => setMultiHeroes(heroes.map((h) => h.id))}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#B4BBC7] bg-[#E1E5EC] px-2.5 text-[11px] font-semibold text-[#141413] hover:bg-[#D6DBE3]"
+                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#2C2C36] bg-[#1A1A22] px-2.5 text-[11px] font-semibold text-[#D6D4CE] hover:border-[#C9A24B]/45"
                   >
-                    <CheckSquare className="h-3.5 w-3.5" />
+                    <CheckSquare className="h-3.5 w-3.5 text-[#C9A24B]" />
                     All {heroes.length} ({multiHeroes.length} picked)
                   </button>
                 )}
@@ -542,7 +727,7 @@ export function OnlineLobbyPage({
                         ? singleHero === hero.id
                         : multiHeroes.includes(hero.id)
                     }
-                    accent="indigo"
+                    accent="gold"
                     onSelect={(id) =>
                       heroMode === "single"
                         ? setSingleHero(id)
@@ -553,10 +738,10 @@ export function OnlineLobbyPage({
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-2 rounded-xl border border-[#C4CAD4] bg-[#E1E5EC] px-3.5 py-3 text-xs text-[#5F5C56]">
-              <Info className="h-4 w-4 shrink-0 text-[#B45309]" />
+            <div className="flex items-center gap-2.5 rounded-xl border border-[#26262F] bg-[#111115] px-4 py-3 text-xs text-[#9C9A94]">
+              <Info className="h-4 w-4 shrink-0 text-[#C9A24B]" />
               <span>
-                Rooms hold up to 20 players. You automatically join the room’s selected Single-Hero or Multi-Hero pool.
+                You automatically inherit the host’s selected auction mode and hero pool. Rooms support up to 20 players.
               </span>
             </div>
           )}
@@ -564,7 +749,7 @@ export function OnlineLobbyPage({
           {(formError || error) && (
             <div
               role="alert"
-              className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-sm font-medium text-rose-800"
+              className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-2.5 text-sm font-medium text-rose-300"
             >
               {formError || error}
             </div>
@@ -573,7 +758,7 @@ export function OnlineLobbyPage({
           <button
             type="submit"
             disabled={loading || heroes.length === 0}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-800 to-amber-800 text-sm font-bold text-white shadow-sm transition hover:from-rose-900 hover:to-amber-900 disabled:opacity-50"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#C9A24B] text-sm font-bold text-[#11100B] transition hover:bg-[#D8B767] active:scale-[0.98] disabled:opacity-50"
           >
             {loading ? (
               <>

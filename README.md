@@ -2,7 +2,7 @@
 
 A polished, responsive **2-to-20 player** Telugu Movie Auction web game built with **React + TypeScript + Tailwind CSS** and a server-authoritative **Python FastAPI + WebSockets** backend.
 
-Supports **Local Multiplayer** and **Online Multiplayer** (up to 20 players per room via room codes and real-time WebSockets) in both **Single-Hero** and **Multi-Hero** modes.
+Supports **Local Play** (single-device classic rules) and **Multiplayer** (online rooms for up to 20 players via room codes and real-time WebSockets), with **Classic Auction** and **Open Auction** sub-modes inside Multiplayer and both **Single-Hero** and **Multi-Hero** pools. Styled with the **Midnight Gold** cinematic dark theme.
 
 ---
 
@@ -10,7 +10,7 @@ Supports **Local Multiplayer** and **Online Multiplayer** (up to 20 players per 
 
 - **Authoritative auction engine**: Server validates every bid, increment, remaining budget, turn order, 30-second countdown, duplicate `bid_id`, and late bid rejection.
 - **Secret grades never leak early**: Movie metadata (`movies_public.json`) and grades (`movies_grades.json`) are stored in separate backend files. No grade or score field is ever sent to clients until the auction finishes (`phase == "completed"`).
-- **Validated catalogue**: Enforces all 16 heroes, 310 hero-associated entries (303 unique canonical movies), exact grade-to-point mappings (`E = 10` through `S = 100`), per-hero totals, overall total of **19,360**, and canonical deduplication of shared films (`RRR`, `Varsham`, `Seethamma Vakitlo Sirimalle Chettu`, `Yevade Subramanyam`, `Manam`, `Bangarraju`, `Venky Mama`). Distinct films sharing a title (`Kushi`, `Gang Leader`) stay separate with their own grades.
+- **Validated catalogue**: Enforces all 16 heroes, 310 hero-associated entries (303 unique canonical movies), exact grade-to-point mappings (`E = 10` through `S = 100`), per-hero totals, overall total of **19,420**, and canonical deduplication of shared films (`RRR`, `Varsham`, `Seethamma Vakitlo Sirimalle Chettu`, `Yevade Subramanyam`, `Manam`, `Bangarraju`, `Venky Mama`). Distinct films sharing a title (`Kushi`, `Gang Leader`) stay separate with their own grades.
 - **Local & Online modes (2–20 players)**: Single-Hero or Multi-Hero mode (combine up to all 16 heroes = 303 unique films), host-only hero selection, host start-now or all-ready auto-start, coin toss / opening draw, `−` / `+` bid stepper with direct value entry, pass, whole-second countdown ring (30s 2p / 20s open bidding), reconnect tokens, ranked leaderboard, and rematch flow.
 - **Responsive minimal design**: Desktop layout with keyboard shortcuts (`−`/`+` or arrow keys, `Enter`, `P`), mobile stacked layout with large touch targets, zero horizontal scrolling.
 - **PostgreSQL & Admin ready**: Clean `CatalogueRepository` protocol in `backend/app/models/repository.py` and isolated `fallback.py` policy make adding PostgreSQL and an admin dashboard straightforward in future phases.
@@ -35,7 +35,7 @@ Biddinggame/
 │   │   ├── data/
 │   │   │   ├── movies_public.json    # 310 hero-associated public entries (no grades)
 │   │   │   ├── movies_grades.json    # Secret server-side grades (303 canonical IDs)
-│   │   │   └── catalogue_summary.json# Official validation constants (19,360 total)
+│   │   │   └── catalogue_summary.json# Official validation constants (19,420 total)
 │   │   ├── models/
 │   │   │   ├── schemas.py            # Public vs completed-results Pydantic models
 │   │   │   └── repository.py         # PostgreSQL-ready repository protocol
@@ -91,8 +91,8 @@ Biddinggame/
 
 Grade mapping: `E = 10`, `D = 25`, `C = 40`, `B = 60`, `A = 80`, `S = 100`.
 
-- **16 Heroes** · **310 hero-associated entries** · **303 unique canonical movies** · **19,360 total score**
-- Grade distribution: `S: 43`, `A: 87`, `B: 90`, `C: 42`, `D: 36`, `E: 12`
+- **16 Heroes** · **310 hero-associated entries** · **303 unique canonical movies** · **19,420 total score**
+- Grade distribution: `S: 51`, `A: 84`, `B: 81`, `C: 43`, `D: 34`, `E: 17`
 - Full per-hero breakdown is served live at `/api/catalogue/validation` and enforced strictly on startup.
 
 ---
